@@ -4,7 +4,199 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Loudmouth</title>
-  <style>body { margin: 0; min-height: 100vh; display: grid; place-content: center; text-align: center; font: 700 24px ui-rounded, "Trebuchet MS", system-ui, sans-serif; color: #2b1d4f; background: #fbf5ff; } h1 { margin: 0; font-size: 64px; }</style>
+  <meta name="description" content="A toy keyboard you fill with your own voices. Record a moo, a la or a ho ho ho, and play tunes with it.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👄%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body><h1>👄 Loudmouth</h1><p>Warming up. Back soon!</p></body>
+<body>
+  <div class="start" id="start">
+    <div class="start-card">
+      <p class="start-emoji" aria-hidden="true">👄 🎹 🎤 🐮</p>
+      <h1 class="logo" aria-label="Loudmouth"><span aria-hidden="true">L</span><span aria-hidden="true">o</span><span aria-hidden="true">u</span><span aria-hidden="true">d</span><span aria-hidden="true">m</span><span aria-hidden="true">o</span><span aria-hidden="true">u</span><span aria-hidden="true">t</span><span aria-hidden="true">h</span></h1>
+      <p id="startSay">A keyboard that sings in your voices. Record a moo, a la or a ho ho ho, then play tunes with it.</p>
+      <div class="start-buttons">
+        <button class="big-button first" id="startRecBtn" type="button" autofocus>🎤 Record our sounds</button>
+        <button class="big-button" id="startDemoBtn" type="button">▶ Give me a demo</button>
+        <button class="big-button" id="startBtn" type="button">Let me play</button>
+      </div>
+      <p class="start-small">Plug the keyboard in first if you have one. Sound on! Recordings stay in this browser and are never sent anywhere.</p>
+    </div>
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <h1 class="logo" aria-label="Loudmouth"><span aria-hidden="true">L</span><span aria-hidden="true">o</span><span aria-hidden="true">u</span><span aria-hidden="true">d</span><span aria-hidden="true">m</span><span aria-hidden="true">o</span><span aria-hidden="true">u</span><span aria-hidden="true">t</span><span aria-hidden="true">h</span></h1>
+      <p class="tagline">37 keys, your voices <span aria-hidden="true">★</span> 16 silly pads</p>
+    </div>
+    <button class="demo" id="demoBtn" type="button" aria-pressed="false" title="Plays the songs by itself. Press again to stop.">
+      <span class="led" aria-hidden="true"></span>
+      <span>Demo</span>
+    </button>
+    <button class="demo rec" id="recBtn" type="button" title="Record your own sounds onto the keys.">
+      <span class="led" aria-hidden="true"></span>
+      <span>Record</span>
+    </button>
+    <div class="midi">
+      <button class="midi-pill" id="midiBtn" type="button" aria-expanded="false" aria-controls="midiPop">
+        <span class="dot" id="midiDot" aria-hidden="true"></span>
+        <span id="midiText">MIDI</span>
+      </button>
+      <div class="midi-pop" id="midiPop" hidden>
+        <p id="midiSay"></p>
+        <button class="button small" id="midiConnect" type="button">Connect keyboard</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage" id="stage" aria-live="polite">
+      <div class="floaters" id="floaters" aria-hidden="true"></div>
+      <p class="banner" id="banner" hidden></p>
+      <div class="big" id="big">
+        <span class="big-emoji" id="bigEmoji">🎹</span>
+        <span class="big-word" id="bigWord">Press any key</span>
+      </div>
+    </section>
+
+    <section class="panel pink booth" id="booth" aria-label="Recording booth" hidden>
+      <div class="booth-head">
+        <h2>Recording booth</h2>
+        <ol class="booth-dots" id="boothDots" aria-hidden="true"></ol>
+        <p class="booth-count" id="boothCount"></p>
+        <button class="button" id="boothDone" type="button">✕ Close</button>
+      </div>
+      <div id="boothThemes">
+        <p class="booth-ask">What shall we record?</p>
+        <div class="themes" id="themes"></div>
+        <p class="help">These are only ideas: sing them, say them, or do something else entirely. Every sound gets tuned to its key.</p>
+        <p class="booth-trouble" id="boothTrouble" role="alert"></p>
+      </div>
+      <div class="booth-card" id="boothCard" hidden>
+        <span class="booth-emoji" id="boothEmoji" aria-hidden="true"></span>
+        <div class="booth-idea">
+          <input id="boothName" type="text" maxlength="18" placeholder="Name it" aria-label="Name of this sound" autocomplete="off" spellcheck="false">
+          <p class="booth-say" id="boothSay"></p>
+          <div class="row">
+            <button class="button small quiet" id="boothSwap" type="button">🎲 Another idea</button>
+            <button class="button small quiet" id="boothRub" type="button" hidden>Rub it out</button>
+          </div>
+        </div>
+        <div class="booth-now">
+          <p class="booth-status" id="boothStatus" aria-live="polite"></p>
+          <div class="meter" aria-hidden="true"><span id="boothMeter"></span></div>
+          <div class="row">
+            <button class="button big record" id="boothRec" type="button">⏺ Record</button>
+            <button class="button big" id="boothNext" type="button">Skip →</button>
+            <button class="button small quiet" id="boothTheme" type="button">Change ideas</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="keyboard-wrap" aria-label="Keyboard">
+      <div class="keyboard" id="keyboard"></div>
+    </section>
+
+    <section class="panel sun">
+      <h2>Silly pads</h2>
+      <div class="pads" id="pads"></div>
+    </section>
+
+    <div class="columns">
+      <section class="panel teal">
+        <h2>Song book</h2>
+        <div class="tabs" id="songTabs"></div>
+        <p class="song-note">Each word is the colour of its key.</p>
+        <div class="lyrics" id="lyrics"></div>
+        <div class="row">
+          <button class="button" id="showBtn" type="button">▶ Show me</button>
+          <button class="button" id="turnBtn" type="button">☝️ My turn</button>
+          <button class="button quiet" id="stopBtn" type="button" hidden>■ Stop</button>
+        </div>
+      </section>
+
+      <section class="panel purple">
+      <h2>Box of tricks</h2>
+      <div class="tricks">
+        <div class="trick">
+          <h3>What the keys play</h3>
+          <div class="modes" id="modes">
+            <button class="button mode" data-mode="ours" type="button">👄 Our sounds</button>
+            <span class="mode-group">
+              <button class="button mode" data-mode="one" type="button">📣 Every key plays</button>
+              <select id="oneSound" aria-label="Sound for every key"></select>
+            </span>
+            <button class="button mode" data-mode="shuffle" type="button">🔀 Shuffle</button>
+            <button class="button mode" data-mode="plain" type="button">🎹 Toy piano</button>
+          </div>
+          <p class="help" id="modeHelp"></p>
+        </div>
+
+        <div class="trick">
+          <h3>Our sounds</h3>
+          <div class="row">
+            <button class="button small" id="soundsSave" type="button">💾 Save to a file</button>
+            <button class="button small" id="soundsLoad" type="button">📂 Load a file</button>
+            <input type="file" id="soundsFile" accept=".json,application/json" hidden>
+            <button class="button small quiet" id="soundsClear" type="button">Rub them all out</button>
+          </div>
+          <p class="help" id="soundsHelp"></p>
+        </div>
+
+        <div class="trick">
+          <h3>Knobs</h3>
+          <div class="sliders" id="sliders"></div>
+        </div>
+
+        <div class="trick">
+          <h3>Games</h3>
+          <div class="row">
+            <button class="button" id="findBtn" type="button">🔍 Find it!</button>
+            <label class="check"><input type="checkbox" id="hideWords"> Hide the names</label>
+          </div>
+          <p class="help" id="gameHelp"></p>
+        </div>
+      </div>
+      </section>
+    </div>
+
+    <details class="panel setup">
+      <summary>Setting up</summary>
+      <div class="setup-grid">
+        <div>
+          <h3>Keyboard octave</h3>
+          <p class="help">If the wrong keys light up when you play, or some repeat, press the button and then the lowest key on your keyboard.</p>
+          <div class="row">
+            <button class="button small" id="lowestBtn" type="button">Find my lowest key</button>
+            <button class="button small" id="shiftDown" type="button" aria-label="Octave down">−</button>
+            <output id="shiftValue">0</output>
+            <button class="button small" id="shiftUp" type="button" aria-label="Octave up">+</button>
+          </div>
+        </div>
+        <div>
+          <h3>Knobs and pads</h3>
+          <p class="help">If a knob or pad on your keyboard does nothing, press Teach, click a slider or pad here, then move the knob or hit the pad.</p>
+          <div class="row">
+            <button class="button small" id="learnBtn" type="button">Teach</button>
+            <button class="button small quiet" id="resetBtn" type="button">Forget everything taught</button>
+          </div>
+          <p class="help" id="learnHelp"></p>
+        </div>
+        <div>
+          <h3>Your own pad sounds</h3>
+          <p class="help">Drag a sound file (MP3 or WAV) from your computer onto any pad and the pad plays it from then on, in this browser.</p>
+          <div class="row">
+            <button class="button small quiet" id="padsBack" type="button">Put the pads back</button>
+          </div>
+        </div>
+        <div>
+          <h3>No keyboard?</h3>
+          <p class="help">Click or tap the keys, or type: <kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd> and on. <kbd>Z</kbd> and <kbd>X</kbd> move down and up an octave. <kbd>1</kbd> to <kbd>8</kbd> hit the pads, with <kbd>Shift</kbd> for the second row.</p>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
 </html>

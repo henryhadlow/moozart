@@ -1,0 +1,11 @@
+{
+  "name": "loudmouth",
+  "version": "0.1.0",
+  "description": "A toy keyboard you fill with your own voices.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test"
+  }
+}
