@@ -629,6 +629,7 @@ kbd { padding: 1px 6px; font: inherit; font-size: 12px; font-weight: 700; backgr
 @media (max-width: 800px) {
   .booth-card { grid-template-columns: auto minmax(0, 1fr); padding: 14px; }
   .booth-now { grid-column: 1 / -1; }
+  .booth-idea input { font-size: clamp(17px, 4.8vw, 36px); }
 }
 
 .pad.own { border-style: dashed; }

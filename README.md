@@ -11,7 +11,7 @@ Firefox on a computer for MIDI.
 
 ## Recording your sounds
 
-1. Press **Record** and pick some ideas: animals, body parts, Christmas, food,
+1. Press **Record** and pick some ideas: animal sounds, body parts, Christmas, food,
    silly noises, a bit of everything, or your own.
 2. Press the red button, or hold a key. You hear that key's note, then it is
    your turn. It stops by itself when you do.

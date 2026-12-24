@@ -82,9 +82,10 @@ test('every idea has a picture and a name, with none twice in a theme', () => {
     assert.equal(new Set(theme.ideas.map((i) => i[1])).size, theme.ideas.length, theme.name);
     for (const [emoji, name] of theme.ideas) assert.ok(emoji && name && name.length <= 18, name);
   }
-  assert.ok(ideasFor('animals', new Set(['cow'])).every((i) => i.name !== 'cow'));
+  assert.ok(ideasFor('animals', new Set(['moo'])).every((i) => i.name !== 'moo'));
   assert.ok(ideasFor('mix').length > 60);
-  assert.equal(ideaNamed(' Cow ').say, 'moo');
+  assert.equal(ideaNamed(' Moo ').emoji, '🐮');
+  assert.equal(ideaNamed('Santa').say, 'ho ho ho');
   assert.deepEqual(ideaNamed('Auntie Sue'), { emoji: '🎤', name: 'Auntie Sue', say: 'Auntie Sue' });
 });
 

@@ -3,14 +3,12 @@
 
 export const THEMES = [
   {
-    id: 'animals', name: 'Animals', emoji: '🐮',
+    id: 'animals', name: 'Animal sounds', emoji: '🐮',
     ideas: [
-      ['🐮', 'cow', 'moo'], ['🦆', 'duck', 'quack'], ['🐑', 'sheep', 'baa'], ['🐷', 'pig', 'oink'],
-      ['🐱', 'cat', 'miaow'], ['🐶', 'dog', 'woof'], ['🦁', 'lion', 'roar'], ['🦉', 'owl', 'twit-twoo'],
-      ['🐓', 'cockerel', 'cock-a-doodle-doo'], ['🐭', 'mouse', 'squeak'], ['🐸', 'frog', 'ribbit'],
-      ['🐝', 'bee', 'buzz'], ['🐴', 'horse', 'neigh'], ['🐵', 'monkey', 'ooh-ooh aah-aah'],
-      ['🐺', 'wolf', 'awooo'], ['🐘', 'elephant', 'a big trumpet noise'], ['🐔', 'chicken', 'cluck'],
-      ['🦃', 'turkey', 'gobble gobble'], ['🐦', 'bird', 'tweet'],
+      ['🐮', 'moo'], ['🦆', 'quack'], ['🐑', 'baa'], ['🐷', 'oink'], ['🐱', 'miaow'], ['🐶', 'woof'],
+      ['🦁', 'roar'], ['🦉', 'twit-twoo'], ['🐓', 'doodle-doo'], ['🐭', 'squeak'], ['🐸', 'ribbit'],
+      ['🐝', 'buzz'], ['🐴', 'neigh'], ['🐵', 'ooh-ooh'], ['🐺', 'awooo'], ['🐘', 'parooo'],
+      ['🐔', 'cluck'], ['🦃', 'gobble'], ['🐦', 'tweet'], ['🐍', 'hiss'],
     ],
   },
   {

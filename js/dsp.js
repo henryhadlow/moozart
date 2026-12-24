@@ -25,7 +25,7 @@ export function trim(x, rate, { quiet = 0.07, lead = 0.02, tail = 0.09, gap = 0.
     top = Math.max(top, loud[f]);
   }
   // Start from the loudest moment and spread out both ways until there is a
-  // real silence (`gap` seconds of it). A pause inside "cock-a-doodle-doo" is
+  // real silence (`gap` seconds of it). A pause inside "doodle-doo" is
   // kept; the clunk of the key coming up, well before the word, is not.
   const reach = Math.round(gap * 100);
   let a = loud.indexOf(top);
