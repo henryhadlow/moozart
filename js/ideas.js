@@ -6,7 +6,7 @@ export const THEMES = [
     id: 'animals', name: 'Animal sounds', emoji: '🐮',
     ideas: [
       ['🐮', 'moo'], ['🦆', 'quack'], ['🐑', 'baa'], ['🐷', 'oink'], ['🐱', 'miaow'], ['🐶', 'woof'],
-      ['🦁', 'roar'], ['🦉', 'twit-twoo'], ['🐓', 'doodle-doo'], ['🐭', 'squeak'], ['🐸', 'ribbit'],
+      ['🦁', 'roar'], ['🦉', 'twit-twoo'], ['🐓', 'cock-a-doodle'], ['🐭', 'squeak'], ['🐸', 'ribbit'],
       ['🐝', 'buzz'], ['🐴', 'neigh'], ['🐵', 'ooh-ooh'], ['🐺', 'awooo'], ['🐘', 'parooo'],
       ['🐔', 'cluck'], ['🦃', 'gobble'], ['🐦', 'tweet'], ['🐍', 'hiss'],
     ],
