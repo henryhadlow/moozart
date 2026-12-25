@@ -7,6 +7,7 @@ import { LOW, HIGH, fold } from '../js/audio.js';
 import { Choir, COLOURS, NOTES, ORDER, isBlack, lender } from '../js/choir.js';
 import { Takes } from '../js/booth.js';
 import { THEMES, ideaNamed, ideasFor } from '../js/ideas.js';
+import { takeFor } from '../js/studio.js';
 import { SILLIES } from '../js/sillies.js';
 
 const songs = JSON.parse(readFileSync(new URL('../songs.json', import.meta.url)));
@@ -87,6 +88,18 @@ test('every idea has a picture and a name, with none twice in a theme', () => {
   assert.equal(ideaNamed(' Moo ').emoji, '🐮');
   assert.equal(ideaNamed('Santa').say, 'ho ho ho');
   assert.deepEqual(ideaNamed('Auntie Sue'), { emoji: '🎤', name: 'Auntie Sue', say: 'Auntie Sue' });
+});
+
+test('animals run from low to high along the keys', () => {
+  for (let go = 0; go < 50; go++) {
+    const deck = ideasFor('animals');
+    const dealt = COLOURS.map((note) => takeFor(deck, note));
+    assert.ok(['moo', 'parooo'].includes(dealt[0].name), dealt[0].name);
+    assert.ok(['squeak', 'tweet'].includes(dealt[6].name), dealt[6].name);
+    dealt.reduce((below, idea) => { assert.ok(idea.at > below.at, `${below.name} under ${idea.name}`); return idea; });
+    assert.equal(deck.length, 13);
+  }
+  assert.equal(takeFor(ideasFor('food'), 60).at, undefined);
 });
 
 test('takes are kept, renamed, saved to a file and loaded again', async () => {

@@ -4,11 +4,12 @@
 export const THEMES = [
   {
     id: 'animals', name: 'Animal sounds', emoji: '🐮',
+    lowToHigh: true, // deepest first: they are dealt to the keys in this order
     ideas: [
-      ['🐮', 'moo'], ['🦆', 'quack'], ['🐑', 'baa'], ['🐷', 'oink'], ['🐱', 'miaow'], ['🐶', 'woof'],
-      ['🦁', 'roar'], ['🦉', 'twit-twoo'], ['🐓', 'cock-a-doodle'], ['🐭', 'squeak'], ['🐸', 'ribbit'],
-      ['🐝', 'buzz'], ['🐴', 'neigh'], ['🐵', 'ooh-ooh'], ['🐺', 'awooo'], ['🐘', 'parooo'],
-      ['🐔', 'cluck'], ['🦃', 'gobble'], ['🐦', 'tweet'], ['🐍', 'hiss'],
+      ['🐘', 'parooo'], ['🐮', 'moo'], ['🦁', 'roar'], ['🐷', 'oink'], ['🐸', 'ribbit'], ['🐶', 'woof'],
+      ['🐑', 'baa'], ['🐴', 'neigh'], ['🦃', 'gobble'], ['🦆', 'quack'], ['🐺', 'awooo'], ['🦉', 'twit-twoo'],
+      ['🐵', 'ooh-ooh'], ['🐔', 'cluck'], ['🐓', 'cock-a-doodle'], ['🐝', 'buzz'], ['🐱', 'miaow'],
+      ['🐍', 'hiss'], ['🐦', 'tweet'], ['🐭', 'squeak'],
     ],
   },
   {
@@ -64,12 +65,14 @@ export function shuffled(list) {
   return out;
 }
 
-// The ideas for a theme, in a random order, leaving out names already used.
+// The ideas for a theme, in a random order, leaving out names already used. In
+// a theme that runs low to high, `at` says how far up each one belongs, 0 to 1.
 export function ideasFor(id, used = new Set()) {
   const theme = THEMES.find((t) => t.id === id);
   const list = theme.ideas ?? THEMES.flatMap((t) => t.ideas ?? []);
   const seen = new Set(used);
-  return shuffled(list).map(shape).filter(({ name }) => !seen.has(name) && seen.add(name));
+  const placed = list.map((idea, i) => (theme.lowToHigh ? { ...shape(idea), at: i / (list.length - 1) } : shape(idea)));
+  return shuffled(placed).filter(({ name }) => !seen.has(name) && seen.add(name));
 }
 
 // The idea for a name typed by hand: its picture and what to say, if it is one

@@ -14,6 +14,19 @@ function sayWhat({ say }) {
   return say.startsWith('a ') ? `Do ${say}` : `Sing or say “${say}”`;
 }
 
+// Take an idea for `note` out of the deck. If the ideas run from low to high,
+// it is one of the two that suit the key best; the seven colours cover the
+// whole range, and the keys either side carry on from its ends.
+export function takeFor(deck, note) {
+  if (deck[0]?.at === undefined) return deck.pop();
+  const span = COLOURS.at(-1) - COLOURS[0];
+  const want = Math.max(0, Math.min(1, (note - COLOURS[0]) / span));
+  const best = [...deck].sort((a, b) => Math.abs(a.at - want) - Math.abs(b.at - want)).slice(0, 2);
+  const chosen = best[Math.floor(Math.random() * best.length)];
+  deck.splice(deck.indexOf(chosen), 1);
+  return chosen;
+}
+
 export class Studio {
   // `changed` is called when the recordings change; `shut` when the flow
   // closes, with true if every colour has a sound.
@@ -122,14 +135,14 @@ export class Studio {
 
   // ---- step two: a sound for each key ----
 
-  deal() {
+  deal(note) {
     if (this.theme === 'own' || !this.theme) return { emoji: '🎤', name: '', say: '' };
     if (!this.deck.length) {
       const used = [...this.takes.notes.map((n) => this.takes.get(n).name), ...[...this.ideas.values()].map((i) => i.name)];
       this.deck = ideasFor(this.theme, new Set(used));
       if (!this.deck.length) this.deck = ideasFor(this.theme); // been through them all: start again
     }
-    return this.deck.pop();
+    return takeFor(this.deck, note);
   }
 
   // What the card shows for a key: the idea waiting, else what is recorded
@@ -138,7 +151,7 @@ export class Studio {
     if (this.ideas.has(note)) return this.ideas.get(note);
     const take = this.takes.get(note);
     if (take) return { ...ideaNamed(take.name), emoji: take.emoji };
-    this.ideas.set(note, this.deal());
+    this.ideas.set(note, this.deal(note));
     return this.ideas.get(note);
   }
 
@@ -177,7 +190,7 @@ export class Studio {
   }
 
   swap() {
-    this.ideas.set(this.note, this.deal());
+    this.ideas.set(this.note, this.deal(this.note));
     this.booth.rest();
     if (this.theme === 'own') $('#boothName').focus();
   }
