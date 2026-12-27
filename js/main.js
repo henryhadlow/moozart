@@ -32,6 +32,8 @@ const toneOf = (note) => TONES[note % 12] ?? 'sharp';
 
 // ---- pianos ----------------------------------------------------------------
 
+// The page used to be called Loudmouth. What browsers have saved for it keeps that
+// name, here and in midi.js and shelf.js, so that nothing is forgotten.
 const REMEMBER = 'loudmouth.piano.v1';
 
 let piano = PIANOS[0];
@@ -632,4 +634,4 @@ $('#startDemoBtn').addEventListener('click', () => begin(() => guide.start('demo
 $('#startBtn').addEventListener('click', () => begin());
 
 // For poking around in the console.
-window.loudmouth = { get piano() { return piano; }, sound, pianos, shelf, midi, guide, noteOn, noteOff, hitPad };
+window.moozart = { get piano() { return piano; }, sound, pianos, shelf, midi, guide, noteOn, noteOff, hitPad };

@@ -1,9 +1,9 @@
-# 👄 Loudmouth
+# 🐮 Moozart
 
 Twelve very silly pianos. Play tunes on miaows, moos, quacks, clown horns, bike
 bells and worse.
 
-**Play it: https://henryhadlow.github.io/loudmouth/**
+**Play it: https://henryhadlow.github.io/moozart/**
 
 It works with a USB MIDI keyboard (it was made for a 37-key Arturia MiniLab),
 or with the mouse, a finger or the computer's own keys. Use Chrome, Edge or
