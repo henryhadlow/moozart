@@ -1,4 +1,4 @@
-// Which recording each key plays.
+// Which of our own recordings each key plays, on the piano made of them.
 //
 // You never have to record all 37 keys. A key with no recording borrows one:
 // from a key of its own colour (the same note, an octave or two away) if it
@@ -6,7 +6,6 @@
 // are enough to fill the keyboard.
 
 import { LOW, HIGH } from './audio.js';
-import { shuffled } from './ideas.js';
 
 export const NOTES = Array.from({ length: HIGH - LOW + 1 }, (_, i) => LOW + i);
 
@@ -37,34 +36,14 @@ export class Choir {
   constructor(sound, takes) {
     this.sound = sound;
     this.takes = takes;
-    this.mode = 'ours'; // ours | one | shuffle | plain
-    this.one = null; // the key whose recording every key plays
-    this.deal = new Map(); // shuffle: note -> the key it borrows from
   }
 
-  // The key whose recording `note` plays just now, or null for the toy piano.
+  // The key whose recording `note` plays, or null for the toy piano.
   sourceOf(note) {
-    if (this.mode === 'plain' || !this.takes.count) return null;
-    if (this.mode === 'one' && this.takes.has(this.one)) return this.one;
-    if (this.mode === 'shuffle' && this.takes.has(this.deal.get(note))) return this.deal.get(note);
     return lender(note, this.takes.notes);
   }
 
-  shuffle() {
-    let pool = [];
-    for (const note of NOTES) {
-      if (!pool.length) pool = shuffled(this.takes.notes);
-      this.deal.set(note, pool.pop());
-    }
-  }
-
-  setMode(mode, one = this.one) {
-    this.mode = mode;
-    this.one = one;
-    if (mode === 'shuffle') this.shuffle();
-  }
-
-  // Every recording and note the keyboard needs now, so they can be got ready.
+  // Every recording and note the keyboard needs, so they can be got ready.
   needs() {
     return NOTES.map((note) => [this.sourceOf(note), note]).filter(([from]) => from !== null);
   }

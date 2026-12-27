@@ -5,13 +5,6 @@ import { SILLIES } from './sillies.js';
 export const LOW = 36; // C2
 export const HIGH = 72; // C5
 
-// Bring any note into the 37 keys the instrument has.
-export function fold(note) {
-  while (note < LOW) note += 12;
-  while (note > HIGH) note -= 12;
-  return note;
-}
-
 export const PARAMS = {
   volume: { label: 'Loud', emoji: '🔊', initial: 0.8 },
   echo: { label: 'Echo', emoji: '⛰️', initial: 0 },

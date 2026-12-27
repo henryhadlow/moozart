@@ -1,7 +1,7 @@
 {
   "name": "loudmouth",
   "version": "0.1.0",
-  "description": "A toy keyboard you fill with your own voices.",
+  "description": "Twelve very silly pianos.",
   "type": "module",
   "private": true,
   "scripts": {

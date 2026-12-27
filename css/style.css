@@ -122,7 +122,7 @@ h1, h2, h3, p { margin: 0; }
 }
 .big-button:active { transform: translateY(4px); box-shadow: 0 1px 0 #d9a400; }
 
-/* Three ways in, with the likeliest one in red. */
+/* Two ways in, with the likelier one in red. */
 .start-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 16px; margin-top: 22px; }
 .start-buttons .big-button { margin-top: 0; font-size: clamp(19px, 4.6vw, 24px); padding: 15px 26px; white-space: nowrap; }
 .big-button.first { color: #fff; background: var(--red); box-shadow: 0 5px 0 var(--red-deep); }
@@ -179,12 +179,6 @@ h1, h2, h3, p { margin: 0; }
 .demo.on { animation: waggle 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
 .led { width: 12px; height: 12px; border-radius: 50%; background: #6d1520; border: 2px solid var(--ink); }
 .demo.on .led { background: #8dff6b; box-shadow: 0 0 9px 2px #8dff6b; animation: blink 0.6s steps(2, jump-none) infinite; }
-
-/* Its neighbour, for recording. */
-.demo.rec { padding-inline: 22px; color: var(--ink); background: var(--teal); --red-deep: #1f9c90; }
-.demo.rec .led { background: #fff; }
-.booth-open .demo.rec { transform: translateY(4px); box-shadow: 0 2px 0 var(--red-deep); }
-.booth-open .demo.rec .led { background: #ff2f45; box-shadow: 0 0 9px 2px #ff2f45; }
 
 /* The keyboard light: small, in the corner, and it explains itself when clicked. */
 .midi { position: relative; flex: 1 1 0; display: flex; justify-content: flex-end; }
@@ -249,9 +243,51 @@ main { max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px; display: grid;
 .button.small.active { box-shadow: 0 3px 0 #d9a400; }
 .button:disabled { opacity: 0.45; cursor: not-allowed; }
 .button.record.recording { background: var(--red); color: #fff; box-shadow: 0 4px 0 var(--red-deep); animation: throb 0.7s infinite alternate; }
-:is(.button, .theme, .key, .pad, .big-button, .demo, .midi-pill, summary):focus-visible { outline: 3px solid #7c4dff; outline-offset: 3px; }
+:is(.button, .tile, .theme, .key, .pad, .big-button, .demo, .midi-pill, summary):focus-visible { outline: 3px solid #7c4dff; outline-offset: 3px; }
 
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.row + .row { margin-top: 12px; }
+
+/* ---- pick a piano ---- */
+
+.picker { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 18px; }
+.pianos { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+.tile {
+  --sticker: var(--pink);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  min-height: 78px;
+  padding: 6px 2px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: var(--line);
+  border-radius: 14px;
+  box-shadow: 0 5px 0 var(--lip);
+  cursor: pointer;
+}
+.tile:nth-child(6n + 2) { --sticker: var(--sun); }
+.tile:nth-child(6n + 3) { --sticker: var(--teal); }
+.tile:nth-child(6n + 4) { --sticker: var(--purple); }
+.tile:nth-child(6n + 5) { --sticker: var(--lime); }
+.tile:nth-child(6n + 6) { --sticker: var(--orange); }
+.tile-emoji { font-size: clamp(28px, 2.8vw, 38px); line-height: 1; }
+.tile-name { font-size: 12px; font-weight: 800; line-height: 1.1; text-align: center; }
+/* The one that is on stays pressed in, and its picture perks up. */
+.tile:active, .tile.active { transform: translateY(4px); background: var(--sticker); box-shadow: 0 1px 0 color-mix(in srgb, var(--sticker) 62%, var(--ink)); }
+.tile.active .tile-emoji { transform: scale(1.15) rotate(-6deg); }
+.switch { display: grid; gap: 9px; }
+@media (max-width: 1100px) {
+  .picker { grid-template-columns: minmax(0, 1fr); }
+  .pianos { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 8px; }
+  .switch { display: flex; justify-content: center; }
+}
+@media (max-width: 640px) {
+  .pianos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tile { min-height: 64px; }
+}
 
 /* ---- stage ---- */
 
@@ -322,11 +358,11 @@ main { max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px; display: grid;
 .keyboard-wrap { overflow-x: auto; padding: 0 8px 10px 0; }
 
 .keyboard {
-  --white: calc(100% / 22);
-  --black: calc(100% / 22 * 0.64);
+  --white: calc(100% / var(--whites));
+  --black: calc(var(--white) * 0.64);
   position: relative;
   display: flex;
-  min-width: 760px;
+  min-width: calc(var(--whites) * 29px);
   height: 230px;
   touch-action: none;
   user-select: none;
@@ -517,19 +553,6 @@ body.hide-words .key.down .label, body.hide-words .key.found .label { visibility
 /* tricks */
 
 .tricks { display: grid; gap: 20px 28px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-.modes { display: flex; flex-wrap: wrap; gap: 10px; }
-.mode-group { display: inline-flex; align-items: center; gap: 6px; }
-
-select {
-  padding: 7px 10px;
-  font: inherit;
-  font-weight: 700;
-  color: var(--ink);
-  background: var(--card);
-  border: var(--line);
-  border-radius: 12px;
-}
-
 .sliders { display: grid; gap: 10px; }
 .slider { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; padding: 2px 6px; border-radius: 10px; }
 .slider input { width: 100%; accent-color: #7c4dff; height: 24px; }

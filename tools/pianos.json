@@ -1,0 +1,189 @@
+{
+  "miaow": {
+    "same": {"id": 436541, "user": "Mafon2", "user_id": 1196472, "title": "Cat Meow", "start": 0.02, "stop": 0.53, "note": 77.6},
+    "mixed": [
+      {"id": 698633, "user": "suicdxsaturday", "user_id": 15151174, "title": "meow51252153 (2).ogg", "start": 0.16, "stop": 0.93, "note": 78.0},
+      {"id": 436541, "user": "Mafon2", "user_id": 1196472, "title": "Cat Meow", "start": 0.02, "stop": 0.51, "note": 77.5},
+      {"id": 333916, "user": "lextrack", "user_id": 4930786, "title": "Cat Meowing", "start": 0.16, "stop": 1.14, "note": 75.5},
+      {"id": 260179, "user": "swatkamus", "user_id": 4400688, "title": "Kitty Meow.wav", "start": 0.0, "stop": 0.51, "note": 78.5},
+      {"id": 385892, "user": "spacether", "user_id": 2322725, "title": "262312__steffcaffrey__cat-meow1.mp3", "start": 0.04, "stop": 0.53, "note": 77.3},
+      {"id": 110011, "user": "tuberatanka", "user_id": 1537422, "title": "cat meow", "start": 0.17, "stop": 1.21, "note": 74.5},
+      {"id": 479272, "user": "steffcaffrey", "user_id": 1844073, "title": "New Cat Meow 1", "start": 0.03, "stop": 0.83, "note": 82.0},
+      {"id": 163286, "user": "amphibian_probe", "user_id": 1102035, "title": "meow_sample.wav", "start": 0.0, "stop": 0.44, "note": 67.0},
+      {"id": 412016, "user": "skymary", "user_id": 3652520, "title": "cat purring and meow", "start": 1.97, "stop": 2.5, "note": 74.0}
+    ]
+  },
+  "woof": {
+    "same": {"id": 630648, "user": "haulaway", "user_id": 7228277, "title": "single bark - small to medium dog", "start": 0.73, "stop": 0.91, "note": 75.3, "home": 67},
+    "mixed": [
+      {"id": 813120, "user": "qubodup", "user_id": 71257, "title": "Tiny Dog Bark", "start": 0.0, "stop": 0.2, "note": 77.0},
+      {"id": 484297, "user": "giddster", "user_id": 1738686, "title": "Small dog bark", "start": 0.58, "stop": 0.81, "note": 78.5},
+      {"id": 277058, "user": "kwahmah_02", "user_id": 4486188, "title": "Single Dog Bark", "start": 0.0, "stop": 0.18, "note": 61.5},
+      {"id": 502655, "user": "JovianSounds", "user_id": 9561949, "title": "Single Dog Bark (King Charles Spaniel)", "start": 0.09, "stop": 0.31, "note": 77.5},
+      {"id": 270586, "user": "michorvath", "user_id": 3094998, "title": "Small Dog Barking", "start": 1.96, "stop": 2.18, "note": 71.5},
+      {"id": 351876, "user": "ScouseMouseJB", "user_id": 5284496, "title": "Small dog.wav", "start": 3.0, "stop": 3.26, "note": 73.0},
+      {"id": 630648, "user": "haulaway", "user_id": 7228277, "title": "single bark - small to medium dog", "start": 0.73, "stop": 0.91, "note": 63.0},
+      {"id": 583142, "user": "AntumDeluge", "user_id": 3403708, "title": "Puppy Bark", "start": 0.61, "stop": 0.74, "note": 73.5},
+      {"id": 361544, "user": "Jofae", "user_id": 6512973, "title": "Small Dog Barking", "start": 3.5, "stop": 3.76, "note": 75.0},
+      {"id": 420449, "user": "Mrthenoronha", "user_id": 2402876, "title": "Barking 2.wav", "start": 0.03, "stop": 0.24, "note": 70.5},
+      {"id": 615307, "user": "johnnydekk", "user_id": 5790048, "title": "Little Dog Barking.wav", "start": 3.19, "stop": 3.34, "note": 67.5},
+      {"id": 273688, "user": "RICHERlandTV", "user_id": 3450800, "title": "Pug Woof 2", "start": 0.89, "stop": 1.13, "note": 77.0}
+    ]
+  },
+  "moo": {
+    "same": {"id": 177253, "user": "JosephSardin", "user_id": 276010, "title": "Cow moos", "start": 9.95, "stop": 11.38, "note": 60.5, "home": 65},
+    "mixed": [
+      {"id": 177253, "user": "JosephSardin", "user_id": 276010, "title": "Cow moos", "start": 6.3, "stop": 7.86, "note": 61.0},
+      {"id": 59245, "user": "Zozzy", "user_id": 91975, "title": "z-moo01.wav", "start": 0.0, "stop": 1.67, "note": 53.8},
+      {"id": 163727, "user": "felix.blume", "user_id": 1661766, "title": "Cow mooing in south of France (Limousin)", "start": 0.26, "stop": 2.3, "note": 53.0},
+      {"id": 401636, "user": "Mystikuum", "user_id": 1643758, "title": "cows_mooing_mono_4824.wav", "start": 2.45, "stop": 3.69, "note": 54.5},
+      {"id": 698969, "user": "manofham", "user_id": 13818935, "title": "Cow Moo three times", "start": 3.29, "stop": 4.28, "note": 54.0},
+      {"id": 700379, "user": "manofham", "user_id": 13818935, "title": "Moo 2 - Moo Moo the Cow", "start": 1.09, "stop": 2.21, "note": 54.0},
+      {"id": 177253, "user": "JosephSardin", "user_id": 276010, "title": "Cow moos", "start": 9.95, "stop": 11.38, "note": 60.5},
+      {"id": 698969, "user": "manofham", "user_id": 13818935, "title": "Cow Moo three times", "start": 0.43, "stop": 1.19, "note": 53.3}
+    ]
+  },
+  "baa": {
+    "same": {"id": 266689, "user": "EduFigueres", "user_id": 2454586, "title": "baby lamb calling his mother .WAV", "start": 0.99, "stop": 2.03, "note": 64},
+    "mixed": [
+      {"id": 266689, "user": "EduFigueres", "user_id": 2454586, "title": "baby lamb calling his mother .WAV", "start": 0.99, "stop": 2.03, "note": 64.0},
+      {"id": 266688, "user": "EduFigueres", "user_id": 2454586, "title": "baby lamb calling his mother2.WAV", "start": 0.47, "stop": 1.24, "note": 82.5},
+      {"id": 362283, "user": "zachrau", "user_id": 676927, "title": "Sheep bleating", "start": 9.16, "stop": 9.92, "note": 76.0},
+      {"id": 428103, "user": "Garuda1982", "user_id": 2061858, "title": "sheep bleat sound", "start": 17.01, "stop": 17.93, "note": 64.5},
+      {"id": 644830, "user": "Breviceps", "user_id": 9159316, "title": "Loud Sheep Bah", "start": 7.13, "stop": 8.0, "note": 74.5},
+      {"id": 669872, "user": "SergioJbs", "user_id": 8392567, "title": "bah bala oveja/baa bleat sheep.WAV", "start": 1.0, "stop": 1.61, "note": 61.0},
+      {"id": 528869, "user": "HighPeakEmma", "user_id": 11335579, "title": "Noisy Sheep", "start": 0.31, "stop": 0.71, "note": 76.0},
+      {"id": 237103, "user": "sqeeeek", "user_id": 4277312, "title": "sqeeeek_sheep.wav", "start": 0.2, "stop": 0.88, "note": 76.0},
+      {"id": 171149, "user": "esperar", "user_id": 377731, "title": "sheep 3.mp3", "start": 0.02, "stop": 0.69, "note": 58.0},
+      {"id": 362283, "user": "zachrau", "user_id": 676927, "title": "Sheep bleating", "start": 11.79, "stop": 12.72, "note": 59.5},
+      {"id": 428103, "user": "Garuda1982", "user_id": 2061858, "title": "sheep bleat sound", "start": 6.96, "stop": 8.02, "note": 65.0}
+    ]
+  },
+  "quack": {
+    "same": {"id": 607225, "user": "D4XX", "user_id": 887696, "title": "Screaming Duck", "start": 4.62, "stop": 5.0, "note": 75.5},
+    "mixed": [
+      {"id": 515408, "user": "Tabby+Gus.", "user_id": 10319640, "title": "Duck Quack - Sound Effect (HD).mp3", "start": 0.25, "stop": 0.44, "note": 53.0},
+      {"id": 607225, "user": "D4XX", "user_id": 887696, "title": "Screaming Duck", "start": 3.85, "stop": 4.18, "note": 63.5},
+      {"id": 517789, "user": "SamuelGremaud", "user_id": 8031303, "title": "FEMALE DUCK - 4", "start": 3.26, "stop": 3.51, "note": 68.5},
+      {"id": 187261, "user": "Jonnyhoff91", "user_id": 3165570, "title": "duck.wav", "start": 7.94, "stop": 8.61, "note": 51.5},
+      {"id": 517792, "user": "SamuelGremaud", "user_id": 8031303, "title": "FEMALE DUCK - 1", "start": 0.96, "stop": 1.11, "note": 69.0},
+      {"id": 517790, "user": "SamuelGremaud", "user_id": 8031303, "title": "FEMALE DUCK - 3", "start": 0.29, "stop": 0.59, "note": 68.0},
+      {"id": 510945, "user": "SpaceJoe", "user_id": 6150892, "title": "Water Birds - 5.wav", "start": 2.43, "stop": 2.83, "note": 75.5},
+      {"id": 788306, "user": "RealSquink", "user_id": 12262933, "title": "Duck Laughing", "start": 0.77, "stop": 1.07, "note": 69.0},
+      {"id": 719114, "user": "OwennewO", "user_id": 11244040, "title": "Duck Quacking Loudly Three Times", "start": 0.17, "stop": 0.31, "note": 46.5},
+      {"id": 607226, "user": "D4XX", "user_id": 887696, "title": "Ducks", "start": 2.74, "stop": 2.91, "note": 62.0},
+      {"id": 242664, "user": "Reitanna", "user_id": 950925, "title": "quack.wav", "start": 0.02, "stop": 0.37, "note": 73.0},
+      {"id": 607225, "user": "D4XX", "user_id": 887696, "title": "Screaming Duck", "start": 4.62, "stop": 5.0, "note": 75.5}
+    ]
+  },
+  "ribbit": {
+    "same": {"id": 536759, "user": "egomassive", "user_id": 1415754, "title": "Frog.ogg", "start": 0.1, "stop": 0.33, "note": 82.2, "home": 70},
+    "mixed": [
+      {"id": 536759, "user": "egomassive", "user_id": 1415754, "title": "Frog.ogg", "start": 0.1, "stop": 0.33, "note": 82.5},
+      {"id": 443960, "user": "anational", "user_id": 1240863, "title": "wooden-frog.wav", "start": 1.46, "stop": 1.7, "note": 93.5},
+      {"id": 377109, "user": "benjibeastr", "user_id": 6962236, "title": "frog croak.wav", "start": 0.54, "stop": 0.85, "note": 100.0},
+      {"id": 361117, "user": "katzlbt", "user_id": 914016, "title": "frog_quak.mp3", "start": 1.04, "stop": 1.33, "note": 88.0},
+      {"id": 354132, "user": "betterchinese", "user_id": 5462031, "title": "Frog croaking sound effect", "start": 0.65, "stop": 0.88, "note": 61.8},
+      {"id": 443960, "user": "anational", "user_id": 1240863, "title": "wooden-frog.wav", "start": 0.28, "stop": 0.51, "note": 93.5},
+      {"id": 361117, "user": "katzlbt", "user_id": 914016, "title": "frog_quak.mp3", "start": 0.46, "stop": 0.75, "note": 77.5}
+    ]
+  },
+  "honk": {
+    "same": {"id": 342014, "user": "tarotfate", "user_id": 333243, "title": "Horn-Big.mp3", "start": 3.15, "stop": 3.52, "note": 74},
+    "mixed": [
+      {"id": 588570, "user": "Gimp_Revival", "user_id": 13295818, "title": "Clown Horn (Single Honk).wav", "start": 0.02, "stop": 0.59, "note": 74.0},
+      {"id": 539144, "user": "ristooooo1", "user_id": 6205597, "title": "Bicycle air horn 001 (2).wav", "start": 0.55, "stop": 0.71, "note": 80.8},
+      {"id": 342014, "user": "tarotfate", "user_id": 333243, "title": "Horn-Big.mp3", "start": 3.15, "stop": 3.52, "note": 74.0},
+      {"id": 608085, "user": "FunWithSound", "user_id": 6456158, "title": "Horn 1 (Too-doo Clown).mp3", "start": 0.21, "stop": 0.72, "note": 72.3},
+      {"id": 700137, "user": "manofham", "user_id": 13818935, "title": "Bicycle / Bike Horn - Triple Honk 2", "start": 0.64, "stop": 0.8, "note": 74.0},
+      {"id": 468441, "user": "Breviceps", "user_id": 9159316, "title": "Honk! (Vintage Bicycle Horn)", "start": 0.05, "stop": 0.17, "note": 78.0},
+      {"id": 564696, "user": "Matislav", "user_id": 5715251, "title": "Horn Toy (Claun like sound) 1", "start": 0.25, "stop": 0.4, "note": 73.5},
+      {"id": 629923, "user": "kyles", "user_id": 612689, "title": "horn bicycle various squeezes +birds.flac", "start": 0.44, "stop": 0.65, "note": 76.5},
+      {"id": 564694, "user": "Matislav", "user_id": 5715251, "title": "Horn Toy (Claun like sound) 4", "start": 0.08, "stop": 0.23, "note": 71.0},
+      {"id": 157710, "user": "Firkant", "user_id": 2736086, "title": "Horn for bikes", "start": 0.63, "stop": 1.03, "note": 75.5},
+      {"id": 405155, "user": "Whiplaff", "user_id": 3240081, "title": "Clown Horn", "start": 0.96, "stop": 1.08, "note": 83.0},
+      {"id": 461944, "user": "se2001", "user_id": 8472935, "title": "Evan's Old Vocal Car Horn.mp3", "start": 0.19, "stop": 0.35, "note": 54.3}
+    ]
+  },
+  "bell": {
+    "same": {"id": 383631, "user": "newagesoup", "user_id": 4067257, "title": "bicycle-bell_19.wav", "start": 0.02, "stop": 1.6, "note": 96},
+    "mixed": [
+      {"id": 156064, "user": "marcolo91", "user_id": 2365601, "title": "bicycle bell.wav", "start": 0.04, "stop": 0.27, "note": 94.5},
+      {"id": 685111, "user": "tonmayster", "user_id": 13673198, "title": "desk bell center.mp3", "start": 0.8, "stop": 1.11, "note": 91.0},
+      {"id": 383631, "user": "newagesoup", "user_id": 4067257, "title": "bicycle-bell_19.wav", "start": 0.02, "stop": 0.86, "note": 96.0},
+      {"id": 378354, "user": "13GPanska_Lakota_Jan", "user_id": 7020379, "title": "Ringing bicycle ring", "start": 3.4, "stop": 3.83, "note": 99.5},
+      {"id": 467297, "user": "XfiXy8", "user_id": 9895957, "title": "Bicycle Bell.wav", "start": 0.86, "stop": 1.06, "note": 97.5},
+      {"id": 431320, "user": "Kinoton", "user_id": 2247456, "title": "Bicycle Bell Ringing", "start": 0.01, "stop": 1.53, "note": 95.5},
+      {"id": 168709, "user": "qubodup", "user_id": 71257, "title": "Bell Ring", "start": 0.03, "stop": 0.19, "note": 87.0},
+      {"id": 78969, "user": "RoofDog", "user_id": 1227539, "title": "Bikebell1.wav", "start": 0.41, "stop": 0.82, "note": 93.0},
+      {"id": 648960, "user": "IENBA", "user_id": 9616576, "title": "Handheld Bell", "start": 0.01, "stop": 0.43, "note": 97.0},
+      {"id": 701048, "user": "manofham", "user_id": 13818935, "title": "Classic Bike Bell, Distorted, Single 2", "start": 0.09, "stop": 0.36, "note": 78.0},
+      {"id": 513941, "user": "Paleblood", "user_id": 10951844, "title": "Call Bell Ring", "start": 0.31, "stop": 0.83, "note": 94.5},
+      {"id": 376807, "user": "chennes", "user_id": 5939647, "title": "Ding.wav", "start": 0.03, "stop": 0.29, "note": 88.0}
+    ]
+  },
+  "squeak": {
+    "same": {"id": 365517, "user": "Caitlin_100", "user_id": 5407590, "title": "Pet squeak toy.mp3", "start": 0.67, "stop": 1.16, "note": 89.5},
+    "mixed": [
+      {"id": 365517, "user": "Caitlin_100", "user_id": 5407590, "title": "Pet squeak toy.mp3", "start": 0.67, "stop": 1.16, "note": 89.5},
+      {"id": 486956, "user": "nathanmanaker", "user_id": 6657415, "title": "squeaky toy", "start": 5.12, "stop": 5.38, "note": 86.5},
+      {"id": 468444, "user": "Breviceps", "user_id": 9159316, "title": "Squeaky Toy #2", "start": 2.91, "stop": 3.05, "note": 86.0},
+      {"id": 24729, "user": "propthis", "user_id": 167020, "title": "SQUEAK1.WAV", "start": 0.09, "stop": 0.34, "note": 78.0},
+      {"id": 319769, "user": "High3eam", "user_id": 2730756, "title": "Squeaking toy bone for dog", "start": 3.95, "stop": 4.07, "note": 87.0},
+      {"id": 882291, "user": "Qvantor", "user_id": 19512113, "title": "Squeaky Toy", "start": 0.84, "stop": 1.13, "note": 91.5},
+      {"id": 343166, "user": "theatertech455", "user_id": 6071037, "title": "KR Dying Dolphins", "start": 3.85, "stop": 4.02, "note": 87.5},
+      {"id": 827431, "user": "qubodup", "user_id": 71257, "title": "Squeaky Toy Squeaks", "start": 1.9, "stop": 2.07, "note": 90.0},
+      {"id": 185831, "user": "LloydEvans09", "user_id": 2567799, "title": "Squeezy squeaker", "start": 0.69, "stop": 1.17, "note": 67.5},
+      {"id": 521706, "user": "mixmasterdylan", "user_id": 11550355, "title": "Rubber chicken", "start": 1.49, "stop": 2.22, "note": 59.5},
+      {"id": 468444, "user": "Breviceps", "user_id": 9159316, "title": "Squeaky Toy #2", "start": 3.57, "stop": 3.7, "note": 84.5},
+      {"id": 486956, "user": "nathanmanaker", "user_id": 6657415, "title": "squeaky toy", "start": 0.29, "stop": 0.41, "note": 86.5}
+    ]
+  },
+  "boing": {
+    "same": {"id": 537060, "user": "suzenako", "user_id": 481768, "title": "boing.wav", "start": 0.03, "stop": 0.75, "note": 46},
+    "mixed": [
+      {"id": 19347, "user": "martian", "user_id": 84709, "title": "chorused bounces_06.wav", "start": 0.99, "stop": 1.74, "note": 63.0},
+      {"id": 82545, "user": "CaptainSiberia", "user_id": 1266020, "title": "jharp2.wav", "start": 0.0, "stop": 0.73, "note": 84.0},
+      {"id": 202117, "user": "Trapigtrogen", "user_id": 3124099, "title": "jump sound ver 2", "start": 0.53, "stop": 0.9, "note": 68.0},
+      {"id": 540790, "user": "magnuswaker", "user_id": 11537497, "title": "Boing 2", "start": 0.01, "stop": 0.56, "note": 84.5},
+      {"id": 577061, "user": "Johnny2810", "user_id": 9742122, "title": "boing_sounds.mp3", "start": 0.01, "stop": 0.77, "note": 39.0},
+      {"id": 537060, "user": "suzenako", "user_id": 481768, "title": "boing.wav", "start": 0.03, "stop": 0.61, "note": 65.0},
+      {"id": 196987, "user": "Trapigtrogen", "user_id": 3124099, "title": "jump sound", "start": 0.28, "stop": 0.55, "note": 74.0},
+      {"id": 88451, "user": "davidou", "user_id": 1254234, "title": "Boing.wav", "start": 0.0, "stop": 0.21, "note": 62.5},
+      {"id": 543641, "user": "se2001", "user_id": 8472935, "title": "Funny Boing", "start": 0.13, "stop": 0.95, "note": 60.0},
+      {"id": 61847, "user": "simon.rue", "user_id": 142047, "title": "Boink_v3.wav", "start": 0.0, "stop": 0.29, "note": 36.5},
+      {"id": 396196, "user": "plasterbrain", "user_id": 4284968, "title": "Cute Anime Jumps", "start": 1.44, "stop": 1.67, "note": 36.5},
+      {"id": 202117, "user": "Trapigtrogen", "user_id": 3124099, "title": "jump sound ver 2", "start": 1.09, "stop": 1.46, "note": 68.0}
+    ]
+  },
+  "fart": {
+    "same": {"id": 556506, "user": "Jixolros", "user_id": 6518586, "title": "small-realpoots100-104.wav", "start": 2.49, "stop": 2.74, "note": 41.5},
+    "mixed": [
+      {"id": 556506, "user": "Jixolros", "user_id": 6518586, "title": "small-realpoots100-104.wav", "start": 2.49, "stop": 2.74, "note": 41.5},
+      {"id": 446000, "user": "Breviceps", "user_id": 9159316, "title": "Fart 3", "start": 0.0, "stop": 0.91, "note": 38.5},
+      {"id": 506994, "user": "C-V", "user_id": 8956746, "title": "FART.wav", "start": 0.18, "stop": 0.38, "note": 57.0},
+      {"id": 145103, "user": "bankfraudd", "user_id": 2590885, "title": "short-fart48.wav", "start": 0.0, "stop": 0.28, "note": 38.0},
+      {"id": 97975, "user": "oldedgar", "user_id": 1490788, "title": "Fart.aif", "start": 0.11, "stop": 0.23, "note": 38.8},
+      {"id": 249583, "user": "ycbcr", "user_id": 1181971, "title": "Short, definite fart", "start": 0.0, "stop": 0.2, "note": 52.0},
+      {"id": 97979, "user": "oldedgar", "user_id": 1490788, "title": "Raspberry.aif", "start": 0.05, "stop": 0.32, "note": 44.5},
+      {"id": 645339, "user": "SamsterBirdies", "user_id": 5487341, "title": "Nasty fart", "start": 0.0, "stop": 0.52, "note": 55.0},
+      {"id": 163386, "user": "Under7dude", "user_id": 2943714, "title": "Fart 6", "start": 0.03, "stop": 0.61, "note": 34.5},
+      {"id": 555418, "user": "kuchtaa", "user_id": 12455127, "title": "wet fart.mp3", "start": 0.17, "stop": 0.93, "note": 41.0},
+      {"id": 558132, "user": "Jixolros", "user_id": 6518586, "title": "small-realpoot113.wav", "start": 0.11, "stop": 0.36, "note": 44.3},
+      {"id": 389650, "user": "SilentStrikeZ", "user_id": 4103633, "title": "Human_ShortFart_1.wav", "start": 0.22, "stop": 0.54, "note": 53.5}
+    ]
+  },
+  "burp": {
+    "same": {"id": 444496, "user": "Breviceps", "user_id": 9159316, "title": "Burp!", "start": 0.05, "stop": 0.55, "note": 36.3},
+    "mixed": [
+      {"id": 324514, "user": "deleted_user_2104797", "user_id": 2104797, "title": "Burp.wav", "start": 0.03, "stop": 0.18, "note": 50.3},
+      {"id": 12730, "user": "Pingel", "user_id": 2211, "title": "Burp.wav", "start": 0.0, "stop": 0.96, "note": 67.0},
+      {"id": 201722, "user": "JakesterTV", "user_id": 3222892, "title": "Short Burp", "start": 0.22, "stop": 0.39, "note": 36.0},
+      {"id": 444496, "user": "Breviceps", "user_id": 9159316, "title": "Burp!", "start": 0.05, "stop": 0.55, "note": 36.5},
+      {"id": 570266, "user": "scooterfort", "user_id": 3436454, "title": "The Best Burp Sample On The Internet", "start": 0.05, "stop": 0.46, "note": 50.3},
+      {"id": 26762, "user": "santuccie", "user_id": 190571, "title": "belch1.wav", "start": 0.0, "stop": 0.68, "note": 67.5},
+      {"id": 26763, "user": "santuccie", "user_id": 190571, "title": "belch_3_samples.wav", "start": 2.02, "stop": 3.02, "note": 64.3},
+      {"id": 221851, "user": "Arcadium1", "user_id": 3995641, "title": "Ed Burp and Pop.wav", "start": 0.0, "stop": 0.2, "note": 50.8}
+    ]
+  }
+}

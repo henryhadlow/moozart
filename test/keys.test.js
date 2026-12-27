@@ -2,8 +2,9 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
-import { LOW, HIGH, fold } from '../js/audio.js';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { LOW, HIGH } from '../js/audio.js';
+import { PIANOS, Pianos, deal, fit } from '../js/pianos.js';
 import { Choir, COLOURS, NOTES, ORDER, isBlack, lender } from '../js/choir.js';
 import { Takes } from '../js/booth.js';
 import { THEMES, ideaNamed, ideasFor } from '../js/ideas.js';
@@ -11,6 +12,8 @@ import { takeFor } from '../js/studio.js';
 import { SILLIES } from '../js/sillies.js';
 
 const songs = JSON.parse(readFileSync(new URL('../songs.json', import.meta.url)));
+
+const homes = JSON.parse(readFileSync(new URL('../pianos/pianos.json', import.meta.url)));
 
 const shelf = () => {
   const things = new Map();
@@ -46,22 +49,47 @@ test('the recording order visits every key once, colours first', () => {
   assert.deepEqual(ORDER.slice(0, 7), COLOURS);
 });
 
-test('the modes', () => {
+test('our own piano plays our sounds, or a toy piano until there are some', () => {
   const played = [];
   const sound = { toy: (n) => `toy ${n}`, play: (buffer) => played.push(buffer) };
   const empty = new Choir(sound, stubTakes([]));
   assert.deepEqual(empty.sing(61), { from: null, name: 'C♯', emoji: '🎵' });
-
   const choir = new Choir(sound, stubTakes([60, 62, 64]));
   assert.deepEqual(choir.sing(72), { from: 60, name: 'sound 60', emoji: '🐮' });
-  choir.setMode('one', 62);
-  choir.sing(36);
-  choir.setMode('plain');
-  choir.sing(60);
-  assert.deepEqual(played, ['toy 61', '60 on 72', '62 on 36', 'toy 60']);
-  assert.deepEqual(choir.needs(), []);
-  choir.setMode('shuffle');
-  assert.deepEqual(new Set(NOTES.map((n) => choir.sourceOf(n))), new Set([60, 62, 64]));
+  assert.deepEqual(played, ['toy 61', '60 on 72']);
+  assert.equal(choir.needs().length, 37);
+});
+
+test('every piano has its recordings, credits, and all the notes the songs need', () => {
+  const credits = readFileSync(new URL('../pianos/CREDITS.md', import.meta.url), 'utf8');
+  const pianos = new Pianos({}, homes);
+  const wanted = new Set();
+  for (const piano of PIANOS) {
+    assert.ok(piano.low <= 55 && piano.high >= 72 && !isBlack(piano.low) && !isBlack(piano.high), piano.name);
+    assert.ok(credits.includes(`| ${piano.id} |`), piano.name);
+    for (const mixed of [false, true]) {
+      for (let note = piano.low; note <= piano.high; note++) {
+        const { url, rate } = pianos.clip(piano, note, mixed);
+        wanted.add(url);
+        assert.ok(rate > 0.35 && rate < 2.3, `${url} on ${note} at ${rate}`);
+      }
+    }
+  }
+  const there = readdirSync(new URL('../pianos/', import.meta.url)).filter((f) => f.endsWith('.wav')).map((f) => `pianos/${f}`);
+  assert.deepEqual([...wanted].sort(), there.sort(), 'every recording is on a key, and every key has one');
+});
+
+test('one sound means one sound; all different means the neighbours differ', () => {
+  const pianos = new Pianos({}, homes);
+  for (const piano of PIANOS) {
+    const keys = Array.from({ length: piano.high - piano.low + 1 }, (_, i) => piano.low + i);
+    const same = keys.map((n) => pianos.clip(piano, n, false));
+    assert.equal(new Set(same.map((c) => c.url)).size, 1);
+    same.slice(1).forEach((c, i) => assert.ok(Math.abs(c.rate / same[i].rate - 2 ** (1 / 12)) < 1e-9, 'each key a semitone up'));
+    const mixed = keys.map((n) => pianos.clip(piano, n, true).url);
+    mixed.forEach((url, i) => assert.ok(!mixed.slice(i + 1, i + 3).includes(url), `${piano.name} ${i}`));
+  }
+  assert.deepEqual(deal([60, 60, 60], { low: 60, high: 65 }), [0, 1, 2, 0, 1, 2]);
 });
 
 test('songs stay on the keyboard, and in time', () => {
@@ -70,7 +98,7 @@ test('songs stay on the keyboard, and in time', () => {
   for (const song of songs) {
     const notes = song.lines.flat();
     for (const [note, length, word] of notes) {
-      assert.ok(note >= LOW && note <= HIGH && length > 0 && word, `${song.title}: ${note} ${length} ${word}`);
+      assert.ok(note >= 55 && note <= 72 && length > 0 && word, `${song.title}: ${note} ${length} ${word}`);
     }
     if (beats[song.id]) assert.equal(notes.reduce((sum, [, b]) => sum + b, 0), beats[song.id], song.title);
   }
@@ -135,7 +163,8 @@ test('sixteen pads, each with a recording and a line saying whose it is', () => 
   }
 });
 
-test('notes off either end fold back on', () => {
-  assert.equal(fold(24), 36);
-  assert.equal(fold(84), 72);
+test('notes off either end of a piano move onto it by octaves', () => {
+  assert.equal(fit(36, { low: 55, high: 72 }), 60);
+  assert.equal(fit(84, { low: 55, high: 72 }), 72);
+  assert.equal(fit(60, { low: LOW, high: HIGH }), 60);
 });

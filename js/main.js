@@ -1,7 +1,8 @@
-// Loudmouth. The page: keyboard, stage, pads, song book, tricks, and the
-// wiring between them, the recording flow and the MIDI keyboard.
+// Loudmouth. The page: pianos, keyboard, stage, pads, song book, tricks, and
+// the wiring between them, the recording flow and the MIDI keyboard.
 
-import { Sound, PARAMS, LOW, HIGH, fold } from './audio.js';
+import { Sound, PARAMS, LOW, HIGH } from './audio.js';
+import { PIANOS, Pianos, fit } from './pianos.js';
 import { Choir, NOTES, isBlack, letter } from './choir.js';
 import { Midi, targetLabel } from './midi.js';
 import { SILLIES } from './sillies.js';
@@ -18,12 +19,15 @@ function el(tag, className, text) {
   return node;
 }
 
-const songs = await fetch('songs.json').then((r) => r.json());
+const [songs, homes] = await Promise.all(
+  ['songs.json', 'pianos/pianos.json'].map((url) => fetch(url).then((r) => r.json())),
+);
 const sound = new Sound();
 sound.loadPads();
 const shelf = new Shelf();
 const takes = new Takes(sound, shelf);
 const choir = new Choir(sound, takes);
+const pianos = new Pianos(sound, homes);
 
 const keyEls = new Map(); // note -> button
 
@@ -31,6 +35,89 @@ const keyEls = new Map(); // note -> button
 // keys are all "sharp".
 const TONES = { 0: 'c', 2: 'd', 4: 'e', 5: 'f', 7: 'g', 9: 'a', 11: 'b' };
 const toneOf = (note) => TONES[note % 12] ?? 'sharp';
+
+// ---- pianos ----------------------------------------------------------------
+
+// The one made of our own recordings. It has all 37 keys, and is only offered
+// once there is something on it.
+const OURS = { id: 'ours', name: 'Our sounds', emoji: '🎤', low: LOW, high: HIGH };
+const REMEMBER = 'loudmouth.piano.v1';
+
+let piano = PIANOS[0];
+let mixed = false; // a different sound on every key?
+const tiles = new Map(); // piano id -> button
+
+const onOffer = () => (takes.count ? [...PIANOS, OURS] : PIANOS);
+
+function buildPianos() {
+  for (const each of [...PIANOS, OURS]) {
+    const tile = el('button', 'tile');
+    tile.type = 'button';
+    tile.dataset.piano = each.id;
+    tile.append(el('span', 'tile-emoji', each.emoji), el('span', 'tile-name', each.name));
+    tile.addEventListener('click', () => choosePiano(each));
+    $('#pianos').append(tile);
+    tiles.set(each.id, tile);
+  }
+  $('#sameBtn').addEventListener('click', () => chooseMixed(false));
+  $('#mixedBtn').addEventListener('click', () => chooseMixed(true));
+
+  try {
+    const last = JSON.parse(localStorage.getItem(REMEMBER));
+    piano = PIANOS.find((p) => p.id === last?.id) ?? piano;
+    mixed = !!last?.mixed;
+  } catch { /* nothing remembered */ }
+}
+
+function remember() {
+  try { localStorage.setItem(REMEMBER, JSON.stringify({ id: piano.id, mixed })); } catch { /* no matter */ }
+}
+
+// Put a piano on the keyboard.
+function setPiano(next) {
+  const resize = next.low !== piano.low || next.high !== piano.high;
+  piano = next;
+  if (resize) {
+    drawKeys();
+    guide.mark(); // so a song you are half way through keeps its place
+  }
+  refresh();
+}
+
+// Someone picked one: put it on, and let them hear it.
+function choosePiano(next) {
+  sound.unlock();
+  if (next !== piano) {
+    game.stop();
+    studio.close();
+    setPiano(next);
+    remember();
+  }
+  if (guide.state !== 'demo') hello();
+}
+
+function chooseMixed(yes) {
+  sound.unlock();
+  mixed = yes;
+  refresh();
+  remember();
+  if (guide.state !== 'demo') hello();
+}
+
+// One go of the piano, or with a sound for every key, three.
+function hello() {
+  const notes = mixed && piano !== OURS ? [60, 64, 67] : [60];
+  notes.forEach((note, i) => setTimeout(() => {
+    if (guide.state === 'demo') return;
+    noteOn(note, 0.8, true);
+    setTimeout(() => noteOff(note), 200);
+  }, i * 330));
+}
+
+function stepPiano(by) {
+  const list = onOffer();
+  choosePiano(list[(list.indexOf(piano) + by + list.length) % list.length]);
+}
 
 // ---- stage ----------------------------------------------------------------
 
@@ -86,10 +173,12 @@ function banner(text) {
 const TYPING = ['a', 'w', 's', 'e', 'd', 'f', 't', 'g', 'y', 'h', 'u', 'j', 'k', 'o', 'l', 'p', ';', "'"];
 let typingBase = 60;
 
-function buildKeyboard() {
+function drawKeys() {
   const board = $('#keyboard');
+  board.replaceChildren();
+  keyEls.clear();
   let whites = 0;
-  for (const note of NOTES) {
+  for (let note = piano.low; note <= piano.high; note++) {
     const black = isBlack(note);
     const node = el('button', `key ${black ? 'black' : 'white'}`);
     node.type = 'button';
@@ -101,6 +190,12 @@ function buildKeyboard() {
     board.append(node);
     keyEls.set(note, node);
   }
+  board.style.setProperty('--whites', whites);
+}
+
+function buildKeyboard() {
+  const board = $('#keyboard');
+  drawKeys();
 
   // Press, and slide from key to key with the button or finger held.
   const pointers = new Map(); // pointer id -> note
@@ -143,14 +238,11 @@ function buildKeyboard() {
   });
 }
 
-// A key is blank until it has a sound of its own. Keys that borrow one stay
-// blank too, unless a trick has moved the sounds about.
+// Keys are blank, except the ones we have recorded a sound for ourselves.
 function labelKeys() {
   for (const [note, node] of keyEls) {
-    const from = choir.sourceOf(note);
-    const own = from === note;
-    const name = own || choir.mode === 'one' || choir.mode === 'shuffle' ? takes.get(from) && (takes.get(from).name || '🎤') : '';
-    node.querySelector('.label').textContent = name || '';
+    const name = piano === OURS && takes.has(note) ? takes.get(note).name || '🎤' : '';
+    node.querySelector('.label').textContent = name;
     node.setAttribute('aria-label', `${letter(note)}${Math.floor(note / 12) - 1}${name ? `, ${name}` : ''}`);
     const typed = TYPING[note - typingBase];
     node.querySelector('.typed').textContent = typed ? typed.toUpperCase() : '';
@@ -163,13 +255,16 @@ const pressedAt = new Map();
 
 function noteOn(raw, velocity = 0.8, fromDemo = false) {
   sound.unlock();
-  const note = fold(raw);
+  const note = fit(raw, piano);
   const node = keyEls.get(note);
   node.classList.add('down');
   pressedAt.set(note, performance.now());
   // In the recording booth a key plays its note for you to sing, not its sound.
   if (studio.recording) return studio.hold(note);
-  const sung = choir.sing(note, velocity, fromDemo ? 'demo' : note);
+  const choke = fromDemo ? 'demo' : note;
+  let sung = { from: null, emoji: piano.emoji, name: piano.says };
+  if (piano === OURS) sung = choir.sing(note, velocity, choke);
+  else pianos.sing(piano, note, mixed, velocity, choke);
 
   showBig(sung.emoji, sung.name, toneOf(note));
   const box = node.getBoundingClientRect();
@@ -182,10 +277,10 @@ function noteOn(raw, velocity = 0.8, fromDemo = false) {
 }
 
 function noteOff(raw) {
-  const note = fold(raw);
+  const note = fit(raw, piano);
   // Keep the key lit long enough to see, even for the quickest tap.
   const wait = Math.max(0, 110 - (performance.now() - (pressedAt.get(note) ?? 0)));
-  setTimeout(() => keyEls.get(note).classList.remove('down'), wait);
+  setTimeout(() => keyEls.get(note)?.classList.remove('down'), wait);
   if (studio.recording) studio.release(note);
 }
 
@@ -380,9 +475,14 @@ const guide = {
   finish(cheer = false) {
     const wasTurn = this.state === 'turn';
     if (this.medley) {
-      // Let the last note ring, then on to the next song in the book.
+      // Let the last note ring, then on to the next song in the book, and the
+      // next piano to play it on.
       const next = songs[(songs.indexOf(this.song) + 1) % songs.length];
+      const list = onOffer();
+      const other = list[(list.indexOf(piano) + 1) % list.length];
+      if (other !== OURS) pianos.warm(other, mixed);
       this.timer = setTimeout(() => {
+        setPiano(other);
         this.choose(next);
         this.start('demo', true);
       }, 1100);
@@ -434,7 +534,7 @@ const game = {
     guide.stop();
     studio.close();
     if (this.choices.length < 3) return;
-    if (choir.mode === 'one' || choir.mode === 'plain') setMode('ours');
+    if (piano !== OURS) setPiano(OURS);
     this.on = true;
     this.score = 0;
     this.wasHidden = document.body.classList.contains('hide-words');
@@ -451,8 +551,7 @@ const game = {
   next() {
     if (!this.on) return;
     for (const node of keyEls.values()) node.classList.remove('found', 'next');
-    // Only sounds that are on a key just now: a shuffle can leave some out.
-    const ready = this.choices.filter((n) => n !== this.target && NOTES.some((k) => choir.sourceOf(k) === n));
+    const ready = this.choices.filter((n) => n !== this.target);
     this.target = ready[Math.floor(Math.random() * ready.length)];
     this.misses = 0;
     banner(`Find the ${this.name}!${this.score ? `  ⭐ ${this.score}` : ''}`);
@@ -492,58 +591,34 @@ const game = {
 
 // ---- tricks -----------------------------------------------------------------
 
-const MODE_HELP = {
-  ours: 'Your sounds. A key without one of its own borrows from a key of the same colour.',
-  one: 'Every key plays the same sound. Now play any tune you like.',
-  shuffle: 'The sounds have moved! Press Shuffle again to move them again.',
-  plain: 'Just the notes, for working out a tune.',
-};
-
-function setMode(mode) {
-  choir.setMode(mode, +$('#oneSound').value);
-  refresh();
-}
-
-// Bring the page up to date after a recording comes or goes, or a trick
-// moves them about.
+// Bring the page up to date after a new piano, or a recording comes or goes.
 function refresh() {
-  if (!takes.count && (choir.mode === 'one' || choir.mode === 'shuffle')) choir.setMode('ours');
-  const select = $('#oneSound');
-  const chosen = select.value;
-  select.replaceChildren(...takes.notes.map((note) => {
-    const { name, emoji } = takes.get(note);
-    return new Option(`${emoji} ${name || letter(note)}`, note);
-  }));
-  if (takes.has(+chosen)) select.value = chosen;
-  if (choir.mode === 'one') choir.one = +select.value;
-
-  for (const button of document.querySelectorAll('.mode')) {
-    const { mode } = button.dataset;
-    button.classList.toggle('active', mode === choir.mode);
-    button.disabled = !takes.count && (mode === 'one' || mode === 'shuffle');
+  if (piano === OURS && !takes.count && !studio.isOpen) {
+    piano = PIANOS[0];
+    drawKeys();
   }
-  select.disabled = !takes.count;
-  $('#modeHelp').textContent = takes.count || choir.mode === 'plain'
-    ? MODE_HELP[choir.mode]
-    : 'Nothing recorded yet, so the keys play a toy piano. Press Record at the top to change that.';
-  $('#soundsSave').disabled = !takes.count;
-  $('#soundsClear').disabled = !takes.count;
-  $('#findBtn').disabled = !game.on && game.choices.length < 3;
-  $('#gameHelp').textContent = game.choices.length < 3
-    ? 'Record at least three sounds with names to play Find it!'
-    : 'Find it! hides the names and asks for one of your sounds. Keep pressing keys until you find it.';
+  tiles.get('ours').hidden = !takes.count && piano !== OURS;
+  for (const [id, tile] of tiles) {
+    tile.classList.toggle('active', id === piano.id);
+    tile.setAttribute('aria-pressed', id === piano.id);
+  }
+  for (const [id, on] of [['#sameBtn', !mixed], ['#mixedBtn', mixed]]) {
+    $(id).classList.toggle('active', on && piano !== OURS);
+    $(id).setAttribute('aria-pressed', on);
+    $(id).disabled = piano === OURS;
+  }
+
+  $('#soundsSave').hidden = !takes.count;
+  $('#soundsClear').hidden = !takes.count;
+  $('#findRow').hidden = !game.on && game.choices.length < 3;
   labelKeys();
-  takes.warm(choir.needs());
+  if (piano === OURS) takes.warm(choir.needs());
+  else pianos.warm(piano, mixed);
 }
 
 const sliderEls = {};
 
 function buildTricks() {
-  $('#oneSound').addEventListener('change', () => setMode('one'));
-  for (const button of document.querySelectorAll('.mode')) {
-    button.addEventListener('click', () => setMode(button.dataset.mode));
-  }
-
   const sliders = $('#sliders');
   for (const [name, param] of Object.entries(PARAMS)) {
     const row = el('label', 'slider');
@@ -582,6 +657,7 @@ const studio = new Studio({
   toneOf,
   changed: refresh,
   shut: (full) => {
+    refresh();
     if (!full || guide.state !== 'idle') return;
     banner('Your keyboard is ready! 🎉');
     confetti();
@@ -594,9 +670,12 @@ function record() {
   if (studio.isOpen) return studio.close();
   guide.stop();
   game.stop();
-  if (choir.mode !== 'ours') setMode('ours');
   sound.unlock();
+  piano = OURS;
+  drawKeys();
   studio.open();
+  refresh();
+  $('#booth').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); // the button is further down the page
 }
 
 function buildSounds() {
@@ -627,6 +706,7 @@ function buildSounds() {
     } catch {
       $('#soundsHelp').textContent = `${file.name} is not a sounds file.`;
     }
+    if (takes.count) setPiano(OURS);
     refresh();
   });
 }
@@ -742,14 +822,18 @@ function buildTyping() {
     const key = e.key.toLowerCase();
     if (key === 'escape') { guide.stop(); game.stop(); studio.close(); return; }
     if (key === 'z' || key === 'x') {
-      typingBase = Math.max(LOW, Math.min(60, typingBase + (key === 'x' ? 12 : -12)));
+      typingBase = Math.max(piano.low - (piano.low % 12), Math.min(60, typingBase + (key === 'x' ? 12 : -12)));
       labelKeys();
       return;
+    }
+    if ((key === 'arrowleft' || key === 'arrowright') && !e.target.matches('input')) {
+      e.preventDefault();
+      return stepPiano(key === 'arrowright' ? 1 : -1);
     }
     const digit = /^Digit([1-8])$/.exec(e.code);
     if (digit) return hitPad(+digit[1] - 1 + (e.shiftKey ? 8 : 0), 1);
     const index = TYPING.indexOf(key);
-    if (index < 0 || typingBase + index > HIGH) return;
+    if (index < 0 || !keyEls.has(typingBase + index)) return;
     e.preventDefault();
     typed.set(key, typingBase + index);
     noteOn(typingBase + index, 0.8);
@@ -764,6 +848,7 @@ function buildTyping() {
 
 // ---- go ---------------------------------------------------------------------
 
+buildPianos();
 buildKeyboard();
 buildPads();
 buildTricks();
@@ -775,8 +860,7 @@ guide.build();
 refresh();
 showMidi();
 
-// The first screen. With nothing recorded yet the way in is to record; on
-// later visits it is to play.
+// The first screen.
 async function begin(then) {
   $('#start').hidden = true;
   await sound.unlock();
@@ -784,20 +868,14 @@ async function begin(then) {
   then?.();
 }
 
-$('#startRecBtn').addEventListener('click', () => begin(record));
 $('#startDemoBtn').addEventListener('click', () => begin(() => guide.start('demo', true)));
 $('#startBtn').addEventListener('click', () => begin());
 
-takes.restore().then((count) => {
-  if (!count) return;
-  refresh();
-  $('#startSay').textContent = `Welcome back! Your ${count === 1 ? 'sound is' : `${count} sounds are`} on the keys.`;
-  $('#startRecBtn').textContent = '🎤 Record more';
-  $('#startRecBtn').classList.remove('first');
-  $('#startBtn').classList.add('first');
-  $('.start-buttons').prepend($('#startBtn'));
-  if (!$('#start').hidden) $('#startBtn').focus();
-});
+// Fetch the other pianos too, so that each is ready when it is picked.
+Promise.all(PIANOS.map((each) => pianos.warm(each, false)));
+takes.restore().then((count) => { if (count) refresh(); });
 
 // For poking around in the console.
-window.loudmouth = { sound, choir, takes, studio, shelf, midi, guide, game, noteOn, noteOff, hitPad };
+window.loudmouth = {
+  get piano() { return piano; }, get mixed() { return mixed; }, pianos, setPiano, sound, choir, takes, studio, shelf, midi, guide, game, noteOn, noteOff, hitPad,
+};
