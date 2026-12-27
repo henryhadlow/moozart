@@ -19,7 +19,8 @@ toy, boings and frogs. Click one, or change with the left and right arrow keys.
 
 They are real recordings, all public domain ([credits](pianos/CREDITS.md)). Each
 piano only has the keys it still sounds right on, so some are shorter than
-others. Keys off either end of it play the same note in the nearest octave.
+others. Keys off either end of it play the same note in the nearest octave. Songs
+move up or down to where the piano sounds best.
 
 ## The rest
 

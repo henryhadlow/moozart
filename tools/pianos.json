@@ -14,7 +14,7 @@
     ]
   },
   "woof": {
-    "same": {"id": 630648, "user": "haulaway", "user_id": 7228277, "title": "single bark - small to medium dog", "start": 0.73, "stop": 0.91, "note": 75.3, "home": 67},
+    "same": {"id": 630648, "user": "haulaway", "user_id": 7228277, "title": "single bark - small to medium dog", "start": 0.73, "stop": 0.91, "note": 75.3},
     "mixed": [
       {"id": 813120, "user": "qubodup", "user_id": 71257, "title": "Tiny Dog Bark", "start": 0.0, "stop": 0.2, "note": 77.0},
       {"id": 484297, "user": "giddster", "user_id": 1738686, "title": "Small dog bark", "start": 0.58, "stop": 0.81, "note": 78.5},
@@ -31,7 +31,7 @@
     ]
   },
   "moo": {
-    "same": {"id": 177253, "user": "JosephSardin", "user_id": 276010, "title": "Cow moos", "start": 9.95, "stop": 11.38, "note": 60.5, "home": 65},
+    "same": {"id": 177253, "user": "JosephSardin", "user_id": 276010, "title": "Cow moos", "start": 9.95, "stop": 11.38, "note": 60.5},
     "mixed": [
       {"id": 177253, "user": "JosephSardin", "user_id": 276010, "title": "Cow moos", "start": 6.3, "stop": 7.86, "note": 61.0},
       {"id": 59245, "user": "Zozzy", "user_id": 91975, "title": "z-moo01.wav", "start": 0.0, "stop": 1.67, "note": 53.8},

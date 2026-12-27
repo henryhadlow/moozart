@@ -2,7 +2,7 @@
 // the wiring between them, the recording flow and the MIDI keyboard.
 
 import { Sound, PARAMS, LOW, HIGH } from './audio.js';
-import { PIANOS, Pianos, fit } from './pianos.js';
+import { PIANOS, Pianos, fit, place } from './pianos.js?v=2'; // new number when it changes, or browsers mix old and new
 import { Choir, NOTES, isBlack, letter } from './choir.js';
 import { Midi, targetLabel } from './midi.js';
 import { SILLIES } from './sillies.js';
@@ -20,7 +20,7 @@ function el(tag, className, text) {
 }
 
 const [songs, homes] = await Promise.all(
-  ['songs.json', 'pianos/pianos.json'].map((url) => fetch(url).then((r) => r.json())),
+  ['songs.json?v=2', 'pianos/pianos.json?v=2'].map((url) => fetch(url).then((r) => r.json())),
 );
 const sound = new Sound();
 sound.loadPads();
@@ -66,6 +66,7 @@ function buildPianos() {
     const last = JSON.parse(localStorage.getItem(REMEMBER));
     piano = PIANOS.find((p) => p.id === last?.id) ?? piano;
     mixed = !!last?.mixed;
+    typingBase = piano.best < 62 ? 48 : 60;
   } catch { /* nothing remembered */ }
 }
 
@@ -77,10 +78,9 @@ function remember() {
 function setPiano(next) {
   const resize = next.low !== piano.low || next.high !== piano.high;
   piano = next;
-  if (resize) {
-    drawKeys();
-    guide.mark(); // so a song you are half way through keeps its place
-  }
+  typingBase = piano.best < 62 ? 48 : 60; // the C that puts most of its keys under your fingers
+  if (resize) drawKeys();
+  guide.lay(); // the song moves too, and keeps its place if you are half way through
   refresh();
 }
 
@@ -406,19 +406,27 @@ const guide = {
     this.stop();
     this.song = song;
     for (const tab of $('#songTabs').children) tab.classList.toggle('active', tab.dataset.song === song.id);
+    this.lay();
+  },
+
+  // Set the song out for the piano that is on, moved to where it sounds best.
+  lay() {
+    const by = place(this.song, piano);
     const lyrics = $('#lyrics');
     lyrics.replaceChildren();
     this.steps = [];
-    for (const line of song.lines) {
+    for (const line of this.song.lines) {
       const row = el('div', 'line');
-      for (const [note, beats, word] of line) {
-        const chip = el('span', `chip${beats >= 2 ? ' long' : ''}`, word);
+      for (const [written, beats, word] of line) {
+        const note = written + by;
+        const chip = el('span', `chip${beats >= 2 ? ' long' : ''}`, this.song.letters ? letter(note) : word);
         chip.dataset.tone = toneOf(note);
         row.append(chip);
         this.steps.push({ note, beats, chip });
       }
       lyrics.append(row);
     }
+    this.mark();
   },
 
   mark() {
@@ -596,6 +604,7 @@ function refresh() {
   if (piano === OURS && !takes.count && !studio.isOpen) {
     piano = PIANOS[0];
     drawKeys();
+    guide.lay();
   }
   tiles.get('ours').hidden = !takes.count && piano !== OURS;
   for (const [id, tile] of tiles) {
@@ -672,7 +681,9 @@ function record() {
   game.stop();
   sound.unlock();
   piano = OURS;
+  typingBase = 60;
   drawKeys();
+  guide.lay();
   studio.open();
   refresh();
   $('#booth').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); // the button is further down the page

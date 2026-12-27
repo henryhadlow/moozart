@@ -88,6 +88,7 @@
   {
     "id": "ode",
     "title": "Ode to Joy",
+    "letters": true,
     "emoji": "🎻",
     "bpm": 126,
     "lines": [

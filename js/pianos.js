@@ -5,22 +5,39 @@
 // key. "All different" shares out a dozen or so among them.
 
 // low, high: the keys it has. A sped-up cow stops being a cow quite soon, so the
-//   animals have fewer keys than the horns. Every piano has at least 55 to 72,
-//   which is what the songs use.
+//   animals have fewer keys than the horns.
+// best: the key its sounds are happiest around. Songs move up or down to be there.
 export const PIANOS = [
-  { id: 'miaow', name: 'Miaows', emoji: '🐱', says: 'Miaow', low: 55, high: 72 },
-  { id: 'woof', name: 'Woofs', emoji: '🐶', says: 'Woof', low: 55, high: 72 },
-  { id: 'moo', name: 'Moos', emoji: '🐮', says: 'Moo', low: 53, high: 72 },
-  { id: 'baa', name: 'Baas', emoji: '🐑', says: 'Baa', low: 53, high: 72 },
-  { id: 'honk', name: 'Clown horn', emoji: '🤡', says: 'Honk', low: 48, high: 72 },
-  { id: 'bell', name: 'Bike bell', emoji: '🚲', says: 'Ding', low: 48, high: 72 },
-  { id: 'quack', name: 'Quacks', emoji: '🦆', says: 'Quack', low: 55, high: 72 },
-  { id: 'fart', name: 'Farts', emoji: '💨', says: 'Parp', low: 48, high: 72 },
-  { id: 'burp', name: 'Burps', emoji: '🥤', says: 'Burp', low: 48, high: 72 },
-  { id: 'squeak', name: 'Squeaky toy', emoji: '🧸', says: 'Squeak', low: 53, high: 77 },
-  { id: 'boing', name: 'Boings', emoji: '🦘', says: 'Boing', low: 48, high: 72 },
-  { id: 'ribbit', name: 'Frogs', emoji: '🐸', says: 'Ribbit', low: 55, high: 72 },
+  { id: 'miaow', name: 'Miaows', emoji: '🐱', says: 'Miaow', low: 55, high: 72, best: 65 },
+  { id: 'woof', name: 'Woofs', emoji: '🐶', says: 'Woof', low: 52, high: 69, best: 60 },
+  { id: 'moo', name: 'Moos', emoji: '🐮', says: 'Moo', low: 50, high: 67, best: 58 },
+  { id: 'baa', name: 'Baas', emoji: '🐑', says: 'Baa', low: 53, high: 69, best: 61 },
+  { id: 'honk', name: 'Clown horn', emoji: '🤡', says: 'Honk', low: 48, high: 72, best: 62 },
+  { id: 'bell', name: 'Bike bell', emoji: '🚲', says: 'Ding', low: 48, high: 72, best: 60 },
+  { id: 'quack', name: 'Quacks', emoji: '🦆', says: 'Quack', low: 55, high: 72, best: 64 },
+  { id: 'fart', name: 'Farts', emoji: '💨', says: 'Parp', low: 48, high: 72, best: 63 },
+  { id: 'burp', name: 'Burps', emoji: '🥤', says: 'Burp', low: 48, high: 72, best: 60 },
+  { id: 'squeak', name: 'Squeaky toy', emoji: '🧸', says: 'Squeak', low: 53, high: 77, best: 65 },
+  { id: 'boing', name: 'Boings', emoji: '🦘', says: 'Boing', low: 48, high: 72, best: 58 },
+  { id: 'ribbit', name: 'Frogs', emoji: '🐸', says: 'Ribbit', low: 55, high: 74, best: 67 },
 ];
+
+const isBlack = (note) => [1, 3, 6, 8, 10].includes(note % 12);
+
+// How many keys up (or down) to move a song so that it sits where this piano
+// sounds best. Black keys count against a place, as they are harder to play.
+export function place(song, { low, high, best }) {
+  if (best === undefined) return 0;
+  const notes = song.lines.flat().map(([note]) => note);
+  let found = 0;
+  let least = Infinity;
+  for (let by = low - Math.min(...notes); by <= high - Math.max(...notes); by++) {
+    const far = Math.sqrt(notes.reduce((sum, n) => sum + (n + by - best) ** 2, 0) / notes.length);
+    const cost = far + 8 * (notes.filter((n) => isBlack(n + by)).length / notes.length) + Math.abs(by) / 100;
+    if (cost < least) [found, least] = [by, cost];
+  }
+  return found;
+}
 
 // Bring any note onto a piano's keys, by octaves.
 export function fit(note, { low, high }) {

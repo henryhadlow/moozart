@@ -16,8 +16,7 @@ speed on (give or take whole octaves, to keep it near the middle).
 
 To swap a sound, change its line in tools/pianos.json: the recording, where the
 sound starts and stops in it (seconds), and roughly what note it is on (60 is
-middle C). Add `home` to choose that key yourself:
-animals sound better slowed down than sped up, so a highish one suits them. Short single hits work best. Needs what make_sounds.py needs.
+middle C). Add `home` to choose that key yourself. Short single hits work best. Needs what make_sounds.py needs.
 """
 import argparse
 import json

@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { LOW, HIGH } from '../js/audio.js';
-import { PIANOS, Pianos, deal, fit } from '../js/pianos.js';
+import { PIANOS, Pianos, deal, fit, place } from '../js/pianos.js';
 import { Choir, COLOURS, NOTES, ORDER, isBlack, lender } from '../js/choir.js';
 import { Takes } from '../js/booth.js';
 import { THEMES, ideaNamed, ideasFor } from '../js/ideas.js';
@@ -60,12 +60,12 @@ test('our own piano plays our sounds, or a toy piano until there are some', () =
   assert.equal(choir.needs().length, 37);
 });
 
-test('every piano has its recordings, credits, and all the notes the songs need', () => {
+test('every piano has its recordings, credits, and a use for each', () => {
   const credits = readFileSync(new URL('../pianos/CREDITS.md', import.meta.url), 'utf8');
   const pianos = new Pianos({}, homes);
   const wanted = new Set();
   for (const piano of PIANOS) {
-    assert.ok(piano.low <= 55 && piano.high >= 72 && !isBlack(piano.low) && !isBlack(piano.high), piano.name);
+    assert.ok(piano.high - piano.low >= 12 && !isBlack(piano.low) && !isBlack(piano.high), piano.name);
     assert.ok(credits.includes(`| ${piano.id} |`), piano.name);
     for (const mixed of [false, true]) {
       for (let note = piano.low; note <= piano.high; note++) {
@@ -90,6 +90,18 @@ test('one sound means one sound; all different means the neighbours differ', () 
     mixed.forEach((url, i) => assert.ok(!mixed.slice(i + 1, i + 3).includes(url), `${piano.name} ${i}`));
   }
   assert.deepEqual(deal([60, 60, 60], { low: 60, high: 65 }), [0, 1, 2, 0, 1, 2]);
+});
+
+test('songs move to suit the piano, and always fit on it', () => {
+  for (const song of songs) {
+    const notes = song.lines.flat().map(([note]) => note);
+    for (const piano of PIANOS) {
+      const there = notes.map((n) => n + place(song, piano));
+      assert.ok(Math.min(...there) >= piano.low && Math.max(...there) <= piano.high, `${song.title} on ${piano.name}`);
+      assert.ok(there.filter(isBlack).length / there.length < 0.15, `${song.title} on ${piano.name}: too many black keys`);
+    }
+    assert.equal(place(song, { low: LOW, high: HIGH }), 0, 'our own piano leaves songs where they are');
+  }
 });
 
 test('songs stay on the keyboard, and in time', () => {
