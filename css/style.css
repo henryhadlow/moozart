@@ -242,15 +242,12 @@ main { max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px; display: grid;
 .button.big { padding: 12px 24px; font-size: 20px; }
 .button.small.active { box-shadow: 0 3px 0 #d9a400; }
 .button:disabled { opacity: 0.45; cursor: not-allowed; }
-.button.record.recording { background: var(--red); color: #fff; box-shadow: 0 4px 0 var(--red-deep); animation: throb 0.7s infinite alternate; }
-:is(.button, .tile, .theme, .key, .pad, .big-button, .demo, .midi-pill, summary):focus-visible { outline: 3px solid #7c4dff; outline-offset: 3px; }
+:is(.button, .tile, .key, .pad, .big-button, .demo, .midi-pill, summary):focus-visible { outline: 3px solid #7c4dff; outline-offset: 3px; }
 
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.row + .row { margin-top: 12px; }
 
 /* ---- pick a piano ---- */
 
-.picker { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 18px; }
 .pianos { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
 .tile {
   --sticker: var(--pink);
@@ -278,11 +275,8 @@ main { max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px; display: grid;
 /* The one that is on stays pressed in, and its picture perks up. */
 .tile:active, .tile.active { transform: translateY(4px); background: var(--sticker); box-shadow: 0 1px 0 color-mix(in srgb, var(--sticker) 62%, var(--ink)); }
 .tile.active .tile-emoji { transform: scale(1.15) rotate(-6deg); }
-.switch { display: grid; gap: 9px; }
 @media (max-width: 1100px) {
-  .picker { grid-template-columns: minmax(0, 1fr); }
   .pianos { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 8px; }
-  .switch { display: flex; justify-content: center; }
 }
 @media (max-width: 640px) {
   .pianos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -362,7 +356,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px; display: grid;
   --black: calc(var(--white) * 0.64);
   position: relative;
   display: flex;
-  min-width: calc(var(--whites) * 29px);
+  min-width: calc(var(--whites) * 22px);
   height: 230px;
   touch-action: none;
   user-select: none;
@@ -412,18 +406,6 @@ main { max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px; display: grid;
   box-shadow: inset 0 -7px 0 rgba(255, 255, 255, 0.16);
 }
 
-.key .label {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  font-size: clamp(11px, 1.15vw, 16px);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
-  pointer-events: none;
-}
-.key.black .label { font-size: clamp(10px, 0.95vw, 13px); }
-
 .key .typed {
   font-size: 11px;
   font-weight: 700;
@@ -438,9 +420,9 @@ main { max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px; display: grid;
 .key.down .typed { color: inherit; }
 
 /* The key to press next turns white, with a pointing finger and a flashing edge. */
-.key.next, .key.found { background: var(--card); color: var(--ink); }
+.key.next { background: var(--card); color: var(--ink); }
 .key.next { animation: beckon 0.45s infinite alternate; }
-.key.next::before, .key.found::before {
+.key.next::before {
   content: "👇";
   position: absolute;
   top: 8px;
@@ -452,11 +434,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px; display: grid;
   pointer-events: none;
   animation: nod 0.45s infinite alternate;
 }
-.key.found::before { content: "⭐"; animation: none; }
-.key.next .typed, .key.found .typed { visibility: hidden; }
-
-body.hide-words .key .label { visibility: hidden; }
-body.hide-words .key.down .label, body.hide-words .key.found .label { visibility: visible; }
+.key.next .typed { visibility: hidden; }
 
 /* ---- panels ---- */
 
@@ -550,15 +528,11 @@ body.hide-words .key.down .label, body.hide-words .key.found .label { visibility
 .chip.done { opacity: 0.35; }
 .chip.now { color: var(--on-tone); background: var(--tone); transform: scale(1.2) rotate(-2deg); box-shadow: 2px 2px 0 var(--ink); }
 
-/* tricks */
+/* knobs */
 
-.tricks { display: grid; gap: 20px 28px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .sliders { display: grid; gap: 10px; }
 .slider { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; padding: 2px 6px; border-radius: 10px; }
 .slider input { width: 100%; accent-color: #7c4dff; height: 24px; }
-
-.check { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; }
-.check input { width: 20px; height: 20px; accent-color: #7c4dff; }
 
 body.learning .slider, body.learning .pad { outline: 3px dashed #7c4dff; outline-offset: 2px; cursor: copy; }
 body.learning .waiting { outline: 4px solid var(--red) !important; animation: throb 0.5s infinite alternate; }
@@ -567,93 +541,6 @@ body.learning .waiting { outline: 4px solid var(--red) !important; animation: th
 .setup-grid { display: grid; gap: 20px 28px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 14px; }
 output { min-width: 2ch; text-align: center; font-weight: 800; font-size: 18px; }
 kbd { padding: 1px 6px; font: inherit; font-size: 12px; font-weight: 700; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; }
-
-/* ---- recording booth ---- */
-
-.booth { min-height: 240px; }
-.booth-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 14px; }
-.booth-head h2 { margin-bottom: 0; }
-.booth-count { flex: 1; font-size: 15px; font-weight: 700; color: var(--soft); }
-.booth-ask { font-size: clamp(22px, 3vw, 32px); font-weight: 900; }
-.booth-trouble { margin-top: 10px; font-weight: 700; color: var(--red-deep); }
-
-/* One dot for each colour of key, filled in as it is recorded. */
-.booth-dots { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.booth-dots li { width: 20px; height: 20px; background: var(--card); border: 3px solid var(--tone); border-radius: 50%; }
-.booth-dots .done { background: var(--tone); border-color: var(--ink); }
-.booth-dots .now { transform: scale(1.3); }
-
-.themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 12px; }
-.theme {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 4px;
-  min-height: 92px;
-  padding: 8px;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--ink);
-  background: var(--sticker);
-  border: var(--line);
-  border-radius: 14px;
-  box-shadow: 0 5px 0 color-mix(in srgb, var(--sticker) 62%, var(--ink));
-  cursor: pointer;
-}
-.theme span { font-size: 34px; line-height: 1; }
-.theme:active { transform: translateY(4px); box-shadow: 0 1px 0 color-mix(in srgb, var(--sticker) 62%, var(--ink)); }
-.theme:nth-child(1) { --sticker: var(--lime); }
-.theme:nth-child(2) { --sticker: var(--pink); }
-.theme:nth-child(3) { --sticker: #ff9b9b; }
-.theme:nth-child(4) { --sticker: var(--sun); }
-.theme:nth-child(5) { --sticker: var(--purple); }
-.theme:nth-child(6) { --sticker: var(--teal); }
-.theme:nth-child(7) { --sticker: var(--blue); }
-
-/* The card is the colour of the key it is for. */
-.booth-card {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.3fr);
-  align-items: center;
-  gap: 12px 24px;
-  padding: 16px 20px;
-  background: var(--tone-pale);
-  border: var(--line);
-  border-radius: 14px;
-}
-.booth-card.live { box-shadow: inset 0 0 0 5px var(--red); }
-.booth-emoji { font-size: clamp(56px, 8vw, 104px); line-height: 1; }
-.booth-idea { display: grid; gap: 6px; justify-items: start; }
-.booth-idea input {
-  width: 100%;
-  padding: 2px 8px;
-  margin-left: -10px;
-  font: inherit;
-  font-size: clamp(26px, 3.6vw, 44px);
-  font-weight: 900;
-  text-transform: uppercase;
-  color: var(--ink);
-  background: transparent;
-  border: 2px dashed transparent;
-  border-radius: 10px;
-}
-.booth-idea input::placeholder { color: var(--ink); opacity: 0.45; }
-.booth-idea input:is(:hover, :focus, :placeholder-shown) { border-color: var(--ink); background: var(--card); }
-.booth-idea input:focus { outline: none; border-style: solid; }
-.booth-idea .button { padding-inline: 0; margin-right: 12px; }
-.booth-say { font-size: clamp(17px, 2vw, 22px); font-weight: 700; }
-.booth-status { min-height: 2.6em; font-size: clamp(16px, 1.7vw, 20px); font-weight: 800; line-height: 1.3; }
-.booth-now { display: grid; gap: 12px; }
-.booth-now .record:not(:disabled) { background: var(--red); color: #fff; box-shadow: 0 4px 0 var(--red-deep); }
-.meter { width: 100%; height: 16px; background: var(--card); border: var(--line); border-radius: 10px; overflow: hidden; }
-.meter span { display: block; width: 0; height: 100%; background: #0fa8a0; }
-.booth-card.live .meter span { background: var(--red); }
-@media (max-width: 800px) {
-  .booth-card { grid-template-columns: auto minmax(0, 1fr); padding: 14px; }
-  .booth-now { grid-column: 1 / -1; }
-  .booth-idea input { font-size: clamp(17px, 4.8vw, 36px); }
-}
 
 .pad.own { border-style: dashed; }
 .pad.drop { outline: 4px dashed #7c4dff; outline-offset: 2px; }
@@ -687,7 +574,7 @@ kbd { padding: 1px 6px; font: inherit; font-size: 12px; font-weight: 700; backgr
 @keyframes blink { from { opacity: 1; } to { opacity: 0.35; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .big.pop, .key.next, .key.next::before, .button.record.recording, .demo.on, .demo.on .led { animation: none; }
+  .big.pop, .key.next, .key.next::before, .demo.on, .demo.on .led { animation: none; }
   .key.next { box-shadow: inset 0 0 0 6px var(--tone); }
   .confetti { display: none; }
 }

@@ -2,9 +2,6 @@
 
 import { SILLIES } from './sillies.js';
 
-export const LOW = 36; // C2
-export const HIGH = 72; // C5
-
 export const PARAMS = {
   volume: { label: 'Loud', emoji: '🔊', initial: 0.8 },
   echo: { label: 'Echo', emoji: '⛰️', initial: 0 },
@@ -22,7 +19,6 @@ export class Sound {
     this.cache = new Map(); // url -> Promise<AudioBuffer|null>
     this.padSounds = []; // the recording for each pad, once loaded
     this.ownPads = []; // sound files you have dropped on pads
-    this.toys = new Map(); // note -> toy piano AudioBuffer
     this.started = new Promise((resolve) => { this.begin = resolve; });
   }
 
@@ -174,16 +170,6 @@ export class Sound {
     src.start(now);
   }
 
-  // Stop whatever is sounding with this `choke` id.
-  hush(choke) {
-    const old = this.sounding.get(choke);
-    if (!old) return;
-    const now = this.ctx.currentTime;
-    old.amp.gain.setTargetAtTime(0, now, 0.015);
-    old.src.stop(now + 0.1);
-    this.sounding.delete(choke);
-  }
-
   // Fetch the pad recordings. Until one arrives (or if it never does) its
   // pad plays the made-up version from sillies.js instead.
   loadPads(base = 'sounds/') {
@@ -202,54 +188,5 @@ export class Sound {
     out.connect(this.bus);
     const dur = silly.play(this.ctx, out, this.ctx.currentTime + 0.005);
     setTimeout(() => out.disconnect(), (dur + 0.5) * 1000);
-  }
-
-  // A plain note to sing along to. Returns a function that stops it. It
-  // skips the echo and the cave, so nothing is left ringing afterwards.
-  tone(note) {
-    const ctx = this.ctx;
-    if (!ctx) return () => {};
-    const now = ctx.currentTime;
-    const hz = 440 * 2 ** ((note - 69) / 12);
-    const amp = ctx.createGain();
-    amp.gain.setValueAtTime(0, now);
-    amp.gain.linearRampToValueAtTime(0.2, now + 0.03);
-    amp.connect(this.master);
-    const oscs = [[hz, 'triangle', 1], [hz * 2, 'sine', 0.3]].map(([f, type, gain]) => {
-      const osc = ctx.createOscillator();
-      osc.type = type;
-      osc.frequency.value = f;
-      const g = ctx.createGain();
-      g.gain.value = gain;
-      osc.connect(g).connect(amp);
-      osc.start(now);
-      return osc;
-    });
-    return () => {
-      const t = ctx.currentTime;
-      amp.gain.cancelScheduledValues(t);
-      amp.gain.setTargetAtTime(0, t, 0.015);
-      oscs.forEach((osc) => osc.stop(t + 0.12));
-      setTimeout(() => amp.disconnect(), 300);
-    };
-  }
-
-  // A toy piano note, for keys that have no sound of their own yet. It is an
-  // ordinary buffer, so the knobs and the pitch strip work on it too.
-  toy(note) {
-    if (!this.toys.has(note)) {
-      const { sampleRate } = this.ctx;
-      const hz = 440 * 2 ** ((note - 69) / 12);
-      const buffer = this.ctx.createBuffer(1, Math.floor(sampleRate * 1.3), sampleRate);
-      const data = buffer.getChannelData(0);
-      const parts = [[1, 0.5, 3.2], [2, 0.18, 4.5], [3, 0.12, 7], [5.4, 0.07, 14]].filter(([k]) => hz * k < sampleRate * 0.45);
-      for (let i = 0; i < data.length; i++) {
-        const t = i / sampleRate;
-        const edge = Math.min(1, t / 0.003, (1.3 - t) / 0.05);
-        for (const [k, gain, decay] of parts) data[i] += Math.sin(2 * Math.PI * hz * k * t) * gain * Math.exp(-decay * t) * edge;
-      }
-      this.toys.set(note, buffer);
-    }
-    return this.toys.get(note);
   }
 }

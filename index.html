@@ -6,7 +6,7 @@
   <title>Loudmouth</title>
   <meta name="description" content="Twelve very silly pianos. Play tunes on miaows, moos, quacks, clown horns, bike bells and worse.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E👄%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
   <div class="start" id="start">
@@ -46,10 +46,6 @@
   <main>
     <section class="picker" aria-label="Pick a piano">
       <div class="pianos" id="pianos"></div>
-      <div class="switch" role="group" aria-label="What the keys play">
-        <button class="button small" id="sameBtn" type="button" title="The same sound on every key.">☝️ One sound</button>
-        <button class="button small" id="mixedBtn" type="button" title="A different one on every key.">🎲 All different</button>
-      </div>
     </section>
 
     <section class="stage" id="stage" aria-live="polite">
@@ -58,41 +54,6 @@
       <div class="big" id="big">
         <span class="big-emoji" id="bigEmoji">🎹</span>
         <span class="big-word" id="bigWord">Press any key</span>
-      </div>
-    </section>
-
-    <section class="panel pink booth" id="booth" aria-label="Recording booth" hidden>
-      <div class="booth-head">
-        <h2>Recording booth</h2>
-        <ol class="booth-dots" id="boothDots" aria-hidden="true"></ol>
-        <p class="booth-count" id="boothCount"></p>
-        <button class="button" id="boothDone" type="button">✕ Close</button>
-      </div>
-      <div id="boothThemes">
-        <p class="booth-ask">What shall we record?</p>
-        <div class="themes" id="themes"></div>
-        <p class="help">These are only ideas: sing them, say them, or do something else entirely. Every sound gets tuned to its key.</p>
-        <p class="booth-trouble" id="boothTrouble" role="alert"></p>
-      </div>
-      <div class="booth-card" id="boothCard" hidden>
-        <span class="booth-emoji" id="boothEmoji" aria-hidden="true"></span>
-        <div class="booth-idea">
-          <input id="boothName" type="text" maxlength="18" placeholder="Name it" aria-label="Name of this sound" autocomplete="off" spellcheck="false">
-          <p class="booth-say" id="boothSay"></p>
-          <div class="row">
-            <button class="button small quiet" id="boothSwap" type="button">🎲 Another idea</button>
-            <button class="button small quiet" id="boothRub" type="button" hidden>Rub it out</button>
-          </div>
-        </div>
-        <div class="booth-now">
-          <p class="booth-status" id="boothStatus" aria-live="polite"></p>
-          <div class="meter" aria-hidden="true"><span id="boothMeter"></span></div>
-          <div class="row">
-            <button class="button big record" id="boothRec" type="button">⏺ Record</button>
-            <button class="button big" id="boothNext" type="button">Skip →</button>
-            <button class="button small quiet" id="boothTheme" type="button">Change ideas</button>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -119,29 +80,8 @@
       </section>
 
       <section class="panel purple">
-      <h2>Box of tricks</h2>
-      <div class="tricks">
-        <div class="trick">
-          <h3>Knobs</h3>
-          <div class="sliders" id="sliders"></div>
-        </div>
-
-        <div class="trick">
-          <h3>Make your own piano</h3>
-          <div class="row">
-            <button class="button small" id="recBtn" type="button">🎤 Record our sounds</button>
-            <button class="button small" id="soundsLoad" type="button">📂 Load a file</button>
-            <input type="file" id="soundsFile" accept=".json,application/json" hidden>
-            <button class="button small" id="soundsSave" type="button" hidden>💾 Save to a file</button>
-            <button class="button small quiet" id="soundsClear" type="button" hidden>Rub them all out</button>
-          </div>
-          <div class="row" id="findRow" hidden>
-            <button class="button small" id="findBtn" type="button">🔍 Find it!</button>
-            <label class="check"><input type="checkbox" id="hideWords"> Hide the names</label>
-          </div>
-          <p class="help" id="soundsHelp">For grown-ups, or with one. Recordings stay in this browser and are never sent anywhere.</p>
-        </div>
-      </div>
+      <h2>Knobs</h2>
+      <div class="sliders" id="sliders"></div>
       </section>
     </div>
 
@@ -150,7 +90,7 @@
       <div class="setup-grid">
         <div>
           <h3>Keyboard octave</h3>
-          <p class="help">If the wrong keys light up when you play, or some repeat, press the button and then the lowest key on your keyboard.</p>
+          <p class="help">If the wrong keys light up when you play, press the button and then the lowest key on your keyboard. If yours has more than two octaves, the extra keys repeat.</p>
           <div class="row">
             <button class="button small" id="lowestBtn" type="button">Find my lowest key</button>
             <button class="button small" id="shiftDown" type="button" aria-label="Octave down">−</button>
@@ -182,6 +122,6 @@
     </details>
   </main>
 
-  <script type="module" src="js/main.js?v=4"></script>
+  <script type="module" src="js/main.js?v=5"></script>
 </body>
 </html>

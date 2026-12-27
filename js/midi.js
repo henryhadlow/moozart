@@ -4,7 +4,8 @@
 // factory preset: keys on channel 1, pads as notes 36 upward on channel 10,
 // the mod strip on CC 1. Anything else can be taught with learn().
 
-import { PARAMS, LOW } from './audio.js';
+import { PARAMS } from './audio.js';
+import { LOW } from './pianos.js?v=3';
 import { SILLIES } from './sillies.js';
 
 const STORE = 'loudmouth.midi.v1';

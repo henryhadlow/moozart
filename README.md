@@ -14,13 +14,10 @@ Firefox on a computer for MIDI.
 Miaows, woofs, moos, baas, clown horn, bike bell, quacks, farts, burps, squeaky
 toy, boings and frogs. Click one, or change with the left and right arrow keys.
 
-- **One sound** puts the same miaow on every key, higher and lower.
-- **All different** gives each key a different one, still in tune.
-
-They are real recordings, all public domain ([credits](pianos/CREDITS.md)). Each
-piano only has the keys it still sounds right on, so some are shorter than
-others. Keys off either end of it play the same note in the nearest octave. Songs
-move up or down to where the piano sounds best.
+Each one is a single real recording, played faster for the high keys and slower
+for the low ones, over two octaves from C to C. They are all public domain
+([credits](pianos/CREDITS.md)). Keys off either end of that play the same note in
+the nearest octave.
 
 ## The rest
 
@@ -28,19 +25,9 @@ move up or down to where the piano sounds best.
   waits for you. **Demo** plays them all, on one piano after another.
 - **Silly pads.** Sixteen real recordings, all public domain
   ([credits](sounds/CREDITS.md)). Drag a sound file onto a pad to swap it.
-- **Box of tricks.** Add echo, wobble or helium, or make your own piano.
+- **Knobs.** Echo, cave, helium and wobble.
 - **Setting up.** If the wrong keys light up or a knob does nothing, look at the
   bottom of the page.
-
-## Making your own piano
-
-*Record our sounds*, in the box of tricks, gives you an idea for each key (a moo,
-a ho ho ho), plays you the note and records your go at it. Every sound is tuned
-to its key. Seven, one for each colour, fill the whole keyboard. Then there is
-one more piano to pick: *Our sounds*.
-
-Recordings stay in the browser they were made in, and are never sent anywhere. To
-move them to another computer, use *Save to a file* and *Load a file*.
 
 ## Changing things
 
@@ -48,7 +35,6 @@ It is a plain web page with nothing to build.
 
 - The pianos are in `js/pianos.js`. Their sounds are listed in
   `tools/pianos.json` and made by `tools/make_pianos.py`.
-- Ideas to record are in `js/ideas.js`.
 - Songs are in `songs.json`, as `[note, beats, word]`, where note 60 is middle C.
 - Pad sounds are made by `tools/make_sounds.py`.
 
