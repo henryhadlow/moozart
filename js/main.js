@@ -39,11 +39,15 @@ const REMEMBER = 'loudmouth.piano.v1';
 let piano = PIANOS[0];
 const tiles = new Map(); // piano id -> button
 
+// The case is the colour of the tab that is on.
+const CASES = ['pink', 'sun', 'teal', 'purple', 'lime', 'orange'];
+
 function buildPianos() {
   for (const each of PIANOS) {
     const tile = el('button', 'tile');
     tile.type = 'button';
     tile.dataset.piano = each.id;
+    tile.style.setProperty('--sticker', `var(--${CASES[tiles.size % CASES.length]})`);
     tile.append(el('span', 'tile-emoji', each.emoji), el('span', 'tile-name', each.name));
     tile.addEventListener('click', () => choosePiano(each));
     $('#pianos').append(tile);
@@ -61,6 +65,9 @@ function setPiano(next) {
     tile.classList.toggle('active', id === piano.id);
     tile.setAttribute('aria-pressed', id === piano.id);
   }
+  $('#instrument').style.setProperty('--case', tiles.get(piano.id).style.getPropertyValue('--sticker'));
+  $('#plate').textContent = `${piano.says}-o-phone`;
+  for (const node of keyEls.values()) node.querySelector('.face').textContent = piano.emoji;
 }
 
 // Someone picked one: put it on, and let them hear it.
@@ -141,7 +148,7 @@ function buildKeyboard() {
     node.dataset.note = note;
     node.dataset.tone = toneOf(note);
     node.setAttribute('aria-label', `${letter(note)}${Math.floor(note / 12) - 1}`);
-    node.append(el('span', 'typed'));
+    node.append(el('span', 'typed'), el('span', 'face'));
     if (black) node.style.left = `calc(${whites} * var(--white) - var(--black) / 2)`;
     else whites++;
     board.append(node);
@@ -210,6 +217,8 @@ function noteOn(raw, velocity = 0.8, fromDemo = false) {
   pressedAt.set(note, performance.now());
   pianos.sing(piano, note, velocity, fromDemo ? 'demo' : note);
 
+  restart(node, 'sing');
+  restart(tiles.get(piano.id), 'sing');
   showBig(piano.emoji, piano.says, toneOf(note));
   const box = node.getBoundingClientRect();
   floatUp(`${piano.emoji} ${piano.says}`, box.left + box.width / 2 - stage.getBoundingClientRect().left);
@@ -612,8 +621,8 @@ function buildTyping() {
 
 // ---- go ---------------------------------------------------------------------
 
-buildPianos();
 buildKeyboard();
+buildPianos();
 buildPads();
 buildKnobs();
 restoreOwnPads();

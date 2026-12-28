@@ -246,48 +246,11 @@ main { max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px; display: grid;
 
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
-/* ---- pick a piano ---- */
-
-.pianos { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
-.tile {
-  --sticker: var(--pink);
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 4px;
-  min-height: 78px;
-  padding: 6px 2px;
-  font: inherit;
-  color: var(--ink);
-  background: var(--card);
-  border: var(--line);
-  border-radius: 14px;
-  box-shadow: 0 5px 0 var(--lip);
-  cursor: pointer;
-}
-.tile:nth-child(6n + 2) { --sticker: var(--sun); }
-.tile:nth-child(6n + 3) { --sticker: var(--teal); }
-.tile:nth-child(6n + 4) { --sticker: var(--purple); }
-.tile:nth-child(6n + 5) { --sticker: var(--lime); }
-.tile:nth-child(6n + 6) { --sticker: var(--orange); }
-.tile-emoji { font-size: clamp(28px, 2.8vw, 38px); line-height: 1; }
-.tile-name { font-size: 12px; font-weight: 800; line-height: 1.1; text-align: center; }
-/* The one that is on stays pressed in, and its picture perks up. */
-.tile:active, .tile.active { transform: translateY(4px); background: var(--sticker); box-shadow: 0 1px 0 color-mix(in srgb, var(--sticker) 62%, var(--ink)); }
-.tile.active .tile-emoji { transform: scale(1.15) rotate(-6deg); }
-@media (max-width: 1100px) {
-  .pianos { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 8px; }
-}
-@media (max-width: 640px) {
-  .pianos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .tile { min-height: 64px; }
-}
-
 /* ---- stage ---- */
 
 .stage {
   position: relative;
-  min-height: 240px;
+  min-height: 210px;
   display: grid;
   grid-template-rows: auto 1fr;
   overflow: hidden;
@@ -347,9 +310,49 @@ main { max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px; display: grid;
 }
 .confetti { position: absolute; top: -40px; font-size: 30px; animation: fall linear forwards; }
 
+/* ---- the instrument: sounds, case and keys, all one thing ---- */
+
+/* The sounds are tabs along the top of the case. The one that is on joins up
+   with the case and gives it its colour, so what you pick is what you play. */
+.pianos { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; gap: 6px; padding: 0 18px; }
+.tile {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  min-height: 68px;
+  padding: 7px 2px 6px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: var(--line);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  cursor: pointer;
+}
+.tile-emoji { font-size: clamp(26px, 2.6vw, 34px); line-height: 1; }
+.tile-name { font-size: 12px; font-weight: 800; line-height: 1.1; text-align: center; }
+.tile:hover { background: color-mix(in srgb, var(--sticker) 45%, var(--card)); }
+.tile.active { min-height: 82px; margin-bottom: -2px; padding-bottom: 8px; background: var(--case); }
+.tile.active .tile-emoji { font-size: clamp(32px, 3.2vw, 42px); }
+.tile.sing .tile-emoji { animation: sing 0.25s ease-out; }
+
+.case {
+  padding: 10px 18px 18px;
+  background: var(--case);
+  border: var(--line);
+  border-radius: 24px;
+  box-shadow: 0 9px 0 color-mix(in srgb, var(--case) 62%, var(--ink));
+  margin-bottom: 11px;
+}
+.plate { display: flex; align-items: center; gap: 18px; margin: 0 2px 9px; }
+.plate-name { font-size: 17px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+.grille { flex: 1; height: 15px; background: radial-gradient(circle, color-mix(in srgb, var(--case) 45%, var(--ink)) 2px, transparent 2.6px) 0 0 / 10px 7.5px; }
+
 /* ---- keyboard ---- */
 
-.keyboard-wrap { overflow-x: auto; padding: 0 8px 10px 0; }
+.keyboard-wrap { overflow-x: auto; }
 
 .keyboard {
   --white: calc(100% / var(--whites));
@@ -357,7 +360,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px; display: grid;
   position: relative;
   display: flex;
   min-width: calc(var(--whites) * 22px);
-  height: 230px;
+  height: 220px;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
@@ -365,8 +368,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px; display: grid;
   background: var(--card);
   border: var(--line);
   border-top: 8px solid var(--red); /* the strip of felt along the back of the keys */
-  border-radius: 6px 6px var(--round) var(--round);
-  box-shadow: 6px 6px 0 var(--sun);
+  border-radius: 6px 6px 14px 14px;
 }
 
 .key {
@@ -415,6 +417,11 @@ main { max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px; display: grid;
 }
 .key.black .typed { position: absolute; top: 6px; left: 0; right: 0; text-align: center; color: rgba(255, 255, 255, 0.75); }
 @media (hover: none), (max-width: 900px) { .key .typed { display: none; } }
+
+/* Whoever is singing, on every key. They jump when they are pressed. */
+.key .face { font-size: clamp(13px, 2.3vw, 30px); line-height: 1; pointer-events: none; }
+.key.black .face { font-size: clamp(9px, 1.4vw, 18px); }
+.key.sing .face { animation: sing 0.25s ease-out; }
 
 .key.down { background: var(--tone); color: var(--on-tone); box-shadow: none; padding-bottom: 6px; }
 .key.down .typed { color: inherit; }
@@ -471,11 +478,10 @@ main { max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px; display: grid;
 .panel h3 { font-size: 13px; margin-bottom: 8px; color: var(--soft); text-transform: uppercase; letter-spacing: 0.08em; }
 .help { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--soft); }
 
-/* pads: sixteen rubber squares */
+/* pads: sixteen rubber squares on a box of their own, nothing to do with the piano */
 
-.pads { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 10px 8px; }
-@media (max-width: 1100px) { .pads { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .pads { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.panel.box { --accent: var(--sun); display: flex; flex-direction: column; align-items: start; background: var(--ink); box-shadow: 0 7px 0 #150c2c; margin-bottom: 7px; }
+.pads { flex: 1; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px 11px; padding-bottom: 5px; }
 
 .pad {
   --pad: var(--sun);
@@ -491,7 +497,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px; display: grid;
   background: var(--pad);
   border: var(--line);
   border-radius: 14px;
-  box-shadow: 0 5px 0 color-mix(in srgb, var(--pad) 62%, var(--ink));
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--pad) 58%, #000);
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -503,8 +509,8 @@ main { max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px; display: grid;
 .pad:nth-child(8n + 6) { --pad: var(--orange); }
 .pad:nth-child(8n + 7) { --pad: var(--blue); }
 .pad:nth-child(8n + 8) { --pad: #ff9b9b; }
-.pad .pad-emoji { font-size: clamp(22px, 2.6vw, 34px); line-height: 1; }
-.pad .pad-name { font-size: 11px; font-weight: 800; line-height: 1.1; text-align: center; }
+.pad .pad-emoji { font-size: clamp(26px, 2.9vw, 40px); line-height: 1; }
+.pad .pad-name { font-size: 12px; font-weight: 800; line-height: 1.1; text-align: center; }
 .pad.hit { transform: translateY(4px); box-shadow: 0 1px 0 color-mix(in srgb, var(--pad) 62%, var(--ink)); background: var(--card); }
 
 /* songs */
@@ -530,8 +536,8 @@ main { max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px; display: grid;
 
 /* knobs */
 
-.sliders { display: grid; gap: 10px; }
-.slider { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; padding: 2px 6px; border-radius: 10px; }
+.sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px 28px; }
+.slider { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: center; gap: 10px; font-size: 15px; font-weight: 700; padding: 2px 6px; border-radius: 10px; }
 .slider input { width: 100%; accent-color: #7c4dff; height: 24px; }
 
 body.learning .slider, body.learning .pad { outline: 3px dashed #7c4dff; outline-offset: 2px; cursor: copy; }
@@ -547,6 +553,20 @@ kbd { padding: 1px 6px; font: inherit; font-size: 12px; font-weight: 700; backgr
 
 /* ---- small screens ---- */
 
+@media (max-width: 1000px) { .tile-name { font-size: 11px; } }
+@media (max-width: 480px) { .pad .pad-name { font-size: 10.5px; } }
+
+/* Too narrow for a row of tabs, so they become buttons set into the case. */
+@media (max-width: 800px) {
+  .pianos { grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: stretch; gap: 9px 7px; padding: 12px 12px 10px; background: var(--case); border: var(--line); border-bottom: 0; border-radius: 24px 24px 0 0; }
+  .tile, .tile.active { min-height: 58px; margin: 0; padding: 6px 1px; border: var(--line); border-radius: 12px; box-shadow: 0 4px 0 color-mix(in srgb, var(--case) 62%, var(--ink)); }
+  .tile.active { color: #fff; background: var(--ink); transform: translateY(3px); box-shadow: none; }
+  .tile .tile-emoji, .tile.active .tile-emoji { font-size: 26px; }
+  .tile-name { font-size: 10.5px; }
+  .case { padding: 8px 12px 14px; border-top: 0; border-radius: 0 0 24px 24px; }
+}
+
+
 @media (max-width: 640px) {
   .top { padding: 12px 14px 6px; }
   .logo { font-size: 38px; }
@@ -560,6 +580,7 @@ kbd { padding: 1px 6px; font: inherit; font-size: 12px; font-weight: 700; backgr
 @keyframes pop { from { transform: scale(0.6) rotate(-4deg); } to { transform: scale(1) rotate(0); } }
 @keyframes rise { from { opacity: 1; transform: translate(-50%, 0) rotate(var(--tilt, 0deg)); } to { opacity: 0; transform: translate(-50%, -95px) rotate(var(--tilt, 0deg)); } }
 @keyframes fall { to { transform: translateY(420px) rotate(540deg); opacity: 0.2; } }
+@keyframes sing { 40% { transform: translateY(-9px) scale(1.45) rotate(-8deg); } }
 @keyframes beckon { from { box-shadow: inset 0 0 0 3px var(--tone); } to { box-shadow: inset 0 0 0 8px var(--tone); } }
 @keyframes nod { from { transform: translateY(0); } to { transform: translateY(6px); } }
 @keyframes throb { from { transform: scale(1); } to { transform: scale(1.05); } }
@@ -574,7 +595,7 @@ kbd { padding: 1px 6px; font: inherit; font-size: 12px; font-weight: 700; backgr
 @keyframes blink { from { opacity: 1; } to { opacity: 0.35; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .big.pop, .key.next, .key.next::before, .demo.on, .demo.on .led { animation: none; }
+  .big.pop, .key.sing .face, .tile.sing .tile-emoji, .key.next, .key.next::before, .demo.on, .demo.on .led { animation: none; }
   .key.next { box-shadow: inset 0 0 0 6px var(--tone); }
   .confetti { display: none; }
 }

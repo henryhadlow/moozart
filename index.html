@@ -6,7 +6,7 @@
   <title>Moozart</title>
   <meta name="description" content="Twelve very silly pianos. Play tunes on miaows, moos, quacks, clown horns, bike bells and worse.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐮%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
   <div class="start" id="start">
@@ -44,10 +44,6 @@
   </header>
 
   <main>
-    <section class="picker" aria-label="Pick a piano">
-      <div class="pianos" id="pianos"></div>
-    </section>
-
     <section class="stage" id="stage" aria-live="polite">
       <div class="floaters" id="floaters" aria-hidden="true"></div>
       <p class="banner" id="banner" hidden></p>
@@ -57,13 +53,17 @@
       </div>
     </section>
 
-    <section class="keyboard-wrap" aria-label="Keyboard">
-      <div class="keyboard" id="keyboard"></div>
-    </section>
-
-    <section class="panel sun">
-      <h2>Silly pads</h2>
-      <div class="pads" id="pads"></div>
+    <section class="instrument" id="instrument" aria-label="Piano">
+      <div class="pianos" id="pianos" role="group" aria-label="What the piano plays"></div>
+      <div class="case">
+        <div class="plate" aria-hidden="true">
+          <span class="plate-name" id="plate"></span>
+          <span class="grille"></span>
+        </div>
+        <div class="keyboard-wrap">
+          <div class="keyboard" id="keyboard"></div>
+        </div>
+      </div>
     </section>
 
     <div class="columns">
@@ -79,11 +79,16 @@
         </div>
       </section>
 
-      <section class="panel purple">
-      <h2>Knobs</h2>
-      <div class="sliders" id="sliders"></div>
+      <section class="panel box">
+        <h2>Silly pads</h2>
+        <div class="pads" id="pads"></div>
       </section>
     </div>
+
+    <section class="panel purple">
+      <h2>Knobs</h2>
+      <div class="sliders" id="sliders"></div>
+    </section>
 
     <details class="panel setup">
       <summary>Setting up</summary>
@@ -116,12 +121,12 @@
         </div>
         <div>
           <h3>No keyboard?</h3>
-          <p class="help">Click or tap the keys, or type: <kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd> and on. <kbd>Z</kbd> and <kbd>X</kbd> move down and up an octave. <kbd>←</kbd> and <kbd>→</kbd> change piano. <kbd>1</kbd> to <kbd>8</kbd> hit the pads, with <kbd>Shift</kbd> for the second row.</p>
+          <p class="help">Click or tap the keys, or type: <kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd> and on. <kbd>Z</kbd> and <kbd>X</kbd> move down and up an octave. <kbd>←</kbd> and <kbd>→</kbd> change piano. <kbd>1</kbd> to <kbd>8</kbd> hit the top two rows of pads, with <kbd>Shift</kbd> for the bottom two.</p>
         </div>
       </div>
     </details>
   </main>
 
-  <script type="module" src="js/main.js?v=6"></script>
+  <script type="module" src="js/main.js?v=7"></script>
 </body>
 </html>
