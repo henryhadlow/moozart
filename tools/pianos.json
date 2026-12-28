@@ -10,5 +10,6 @@
   "burp": {"id": 12730, "user": "Pingel", "user_id": 2211, "title": "Burp.wav", "start": 0.0, "stop": 0.96, "note": 67.0},
   "squeak": {"id": 486956, "user": "nathanmanaker", "user_id": 6657415, "title": "squeaky toy", "start": 0.29, "stop": 0.41, "note": 86.5},
   "boing": {"id": 537060, "user": "suzenako", "user_id": 481768, "title": "boing.wav", "start": 0.03, "stop": 0.75, "note": 46},
-  "ribbit": {"id": 536759, "user": "egomassive", "user_id": 1415754, "title": "Frog.ogg", "start": 0.1, "stop": 0.33, "note": 82.2}
+  "ribbit": {"id": 536759, "user": "egomassive", "user_id": 1415754, "title": "Frog.ogg", "start": 0.1, "stop": 0.33, "note": 82.2},
+  "bee": {"id": 647661, "user": "ValentinPetiteau", "user_id": 10443988, "title": "Fly - passby - bumblebee - nature - close - buzz - stereo.wav", "start": 6.0, "stop": 6.65, "note": 51}
 }

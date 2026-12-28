@@ -5,7 +5,7 @@
 // the mod strip on CC 1. Anything else can be taught with learn().
 
 import { PARAMS } from './audio.js';
-import { LOW } from './pianos.js?v=3';
+import { LOW } from './pianos.js?v=4';
 import { SILLIES } from './sillies.js';
 
 const STORE = 'loudmouth.midi.v1';

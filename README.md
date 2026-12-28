@@ -1,6 +1,6 @@
 # 🐮 Moozart
 
-Twelve very silly pianos. Play tunes on miaows, moos, quacks, clown horns, bike
+Thirteen very silly pianos. Play tunes on miaows, moos, quacks, clown horns, bike
 bells and worse.
 
 **Play it: https://henryhadlow.github.io/moozart/**
@@ -12,7 +12,7 @@ Firefox on a computer for MIDI.
 ## The pianos
 
 Miaows, woofs, moos, baas, clown horn, bike bell, quacks, farts, burps, squeaky
-toy, boings and frogs. Click one, or change with the left and right arrow keys.
+toy, boings, frogs and bees. Click one, or change with the left and right arrow keys.
 
 Each one is a single real recording, played faster for the high keys and slower
 for the low ones, over two octaves from C to C. They are all public domain

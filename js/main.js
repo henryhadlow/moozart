@@ -2,8 +2,8 @@
 // between them and the MIDI keyboard.
 
 import { Sound, PARAMS } from './audio.js';
-import { PIANOS, Pianos, LOW, HIGH, NOTES, fold, isBlack, letter } from './pianos.js?v=3'; // new number when it changes, or browsers mix old and new
-import { Midi, targetLabel } from './midi.js?v=2';
+import { PIANOS, Pianos, LOW, HIGH, NOTES, fold, isBlack, letter } from './pianos.js?v=4'; // new number when it changes, or browsers mix old and new
+import { Midi, targetLabel } from './midi.js?v=3';
 import { SILLIES } from './sillies.js';
 import { Shelf, level } from './shelf.js';
 

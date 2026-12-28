@@ -314,7 +314,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px; display: grid;
 
 /* The sounds are tabs along the top of the case. The one that is on joins up
    with the case and gives it its colour, so what you pick is what you play. */
-.pianos { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; gap: 6px; padding: 0 18px; }
+.pianos { position: relative; z-index: 1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; gap: 6px; padding: 0 18px; }
 .tile {
   position: relative;
   display: grid;
@@ -418,10 +418,10 @@ main { max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px; display: grid;
 .key.black .typed { position: absolute; top: 6px; left: 0; right: 0; text-align: center; color: rgba(255, 255, 255, 0.75); }
 @media (hover: none), (max-width: 900px) { .key .typed { display: none; } }
 
-/* Whoever is singing, on every key. They jump when they are pressed. */
-.key .face { font-size: clamp(13px, 2.3vw, 30px); line-height: 1; pointer-events: none; }
-.key.black .face { font-size: clamp(9px, 1.4vw, 18px); }
-.key.sing .face { animation: sing 0.25s ease-out; }
+/* Whoever is singing pops up out of the key that was pressed. */
+.key .face { position: absolute; bottom: 34px; left: 0; right: 0; font-size: clamp(18px, 3.4vw, 46px); line-height: 1; text-align: center; opacity: 0; pointer-events: none; }
+.key.black .face { bottom: 14px; font-size: clamp(14px, 2.4vw, 32px); }
+.key.sing .face { animation: peek 0.55s ease-out; }
 
 .key.down { background: var(--tone); color: var(--on-tone); box-shadow: none; padding-bottom: 6px; }
 .key.down .typed { color: inherit; }
@@ -480,7 +480,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px; display: grid;
 
 /* pads: sixteen rubber squares on a box of their own, nothing to do with the piano */
 
-.panel.box { --accent: var(--sun); display: flex; flex-direction: column; align-items: start; background: var(--ink); box-shadow: 0 7px 0 #150c2c; margin-bottom: 7px; }
+.panel.box { display: flex; flex-direction: column; align-items: start; }
 .pads { flex: 1; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px 11px; padding-bottom: 5px; }
 
 .pad {
@@ -497,7 +497,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 8px 20px 40px; display: grid;
   background: var(--pad);
   border: var(--line);
   border-radius: 14px;
-  box-shadow: 0 5px 0 color-mix(in srgb, var(--pad) 58%, #000);
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--pad) 62%, var(--ink));
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -554,11 +554,10 @@ kbd { padding: 1px 6px; font: inherit; font-size: 12px; font-weight: 700; backgr
 /* ---- small screens ---- */
 
 @media (max-width: 1000px) { .tile-name { font-size: 11px; } }
-@media (max-width: 480px) { .pad .pad-name { font-size: 10.5px; } }
 
 /* Too narrow for a row of tabs, so they become buttons set into the case. */
 @media (max-width: 800px) {
-  .pianos { grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: stretch; gap: 9px 7px; padding: 12px 12px 10px; background: var(--case); border: var(--line); border-bottom: 0; border-radius: 24px 24px 0 0; }
+  .pianos { grid-auto-flow: row; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: stretch; gap: 9px 7px; padding: 12px 12px 10px; background: var(--case); border: var(--line); border-bottom: 0; border-radius: 24px 24px 0 0; }
   .tile, .tile.active { min-height: 58px; margin: 0; padding: 6px 1px; border: var(--line); border-radius: 12px; box-shadow: 0 4px 0 color-mix(in srgb, var(--case) 62%, var(--ink)); }
   .tile.active { color: #fff; background: var(--ink); transform: translateY(3px); box-shadow: none; }
   .tile .tile-emoji, .tile.active .tile-emoji { font-size: 26px; }
@@ -575,12 +574,18 @@ kbd { padding: 1px 6px; font: inherit; font-size: 12px; font-weight: 700; backgr
   .midi { flex: 0 1 auto; margin-left: auto; }
 }
 
+@media (max-width: 480px) {
+  .pianos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .pad .pad-name { font-size: 10.5px; }
+}
+
 /* ---- motion ---- */
 
 @keyframes pop { from { transform: scale(0.6) rotate(-4deg); } to { transform: scale(1) rotate(0); } }
 @keyframes rise { from { opacity: 1; transform: translate(-50%, 0) rotate(var(--tilt, 0deg)); } to { opacity: 0; transform: translate(-50%, -95px) rotate(var(--tilt, 0deg)); } }
 @keyframes fall { to { transform: translateY(420px) rotate(540deg); opacity: 0.2; } }
 @keyframes sing { 40% { transform: translateY(-9px) scale(1.45) rotate(-8deg); } }
+@keyframes peek { 0% { opacity: 1; transform: translateY(26px) scale(0.5); } 35%, 70% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-6px) scale(1); } }
 @keyframes beckon { from { box-shadow: inset 0 0 0 3px var(--tone); } to { box-shadow: inset 0 0 0 8px var(--tone); } }
 @keyframes nod { from { transform: translateY(0); } to { transform: translateY(6px); } }
 @keyframes throb { from { transform: scale(1); } to { transform: scale(1.05); } }

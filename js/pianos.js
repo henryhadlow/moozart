@@ -18,6 +18,7 @@ export const PIANOS = [
   { id: 'squeak', name: 'Squeaky toy', emoji: '🧸', says: 'Squeak', home: 63 },
   { id: 'boing', name: 'Boings', emoji: '🦘', says: 'Boing', home: 58 },
   { id: 'ribbit', name: 'Frogs', emoji: '🐸', says: 'Ribbit', home: 70 },
+  { id: 'bee', name: 'Bees', emoji: '🐝', says: 'Bzzz', home: 63 },
 ];
 
 // Two octaves, C to C. The songs all fit in them.

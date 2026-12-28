@@ -18,5 +18,6 @@ on [Freesound](https://freesound.org). Thank you, all of you, and your animals.
 | `squeak.wav` | [squeaky toy](https://freesound.org/people/nathanmanaker/sounds/486956/) | nathanmanaker |
 | `boing.wav` | [boing.wav](https://freesound.org/people/suzenako/sounds/537060/) | suzenako |
 | `ribbit.wav` | [Frog.ogg](https://freesound.org/people/egomassive/sounds/536759/) | egomassive |
+| `bee.wav` | [Fly - passby - bumblebee - nature - close - buzz - stereo.wav](https://freesound.org/people/ValentinPetiteau/sounds/647661/) | ValentinPetiteau |
 
 They were cut, levelled and tuned by `tools/make_pianos.py`.
